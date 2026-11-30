@@ -1,6 +1,6 @@
 # 世界遺産ラボの写真・地図の出典
 
-各画像の権利・利用条件は以下のとおりです。画像は1級の模試で使用しています。見出しのない最初の5件は模試1、「模試2〜10」「模試11〜15」の節は各見出しの模試・問番号で使用しています。同じファイルを複数の問で使う場合は、それぞれの問に記載しています。
+各画像の権利・利用条件は以下のとおりです。画像は1級の模試で使用しています。見出しのない最初の5件は模試1、「模試2〜10」「模試11〜15」「模試16〜20」の節は各見出しの模試・問番号で使用しています。同じファイルを複数の問で使う場合は、それぞれの問に記載しています。
 
 ## 写真（問8）
 
@@ -453,5 +453,157 @@ Ootahara | https://commons.wikimedia.org/wiki/User:Ootahara | Kominato Beach tha
 ### 模試15 地図（問89）
 
 ファイル：[42c8ccea439c6db7d8c1819cf4f2683e66335202a7271acb5e733f171c18f62c.png](/question-media/42c8ccea439c6db7d8c1819cf4f2683e66335202a7271acb5e733f171c18f62c.png)
+
+世界遺産ラボ | Natural Earth | https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson | Public Domain（地理データ） | https://www.naturalearthdata.com/about/terms-of-use/ | Natural Earthの公開地理データを用いて独自描画。
+
+## 模試16〜20
+
+### 模試16 写真（問8）
+
+ファイル：[6bd79fdaa393228c648d7f60f425fdaac6be02d17dde7d4e2050ea34f3a697fe.jpg](/question-media/6bd79fdaa393228c648d7f60f425fdaac6be02d17dde7d4e2050ea34f3a697fe.jpg)
+
+Varun Shiv Kapur | https://www.flickr.com/people/72155957@N00 | Main facade (5347754085).jpg | https://commons.wikimedia.org/wiki/File:Main_facade_(5347754085).jpg | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試16 写真（問11）
+
+ファイル：[d3ec3e16230863e92be220b16de9e5cad20984655f36f497e3e17d38c6037194.jpg](/question-media/d3ec3e16230863e92be220b16de9e5cad20984655f36f497e3e17d38c6037194.jpg)
+
+Calips | https://commons.wikimedia.org/wiki/User:Calips | France PACA 84 Avignon Palais des Papes 01.jpg | https://commons.wikimedia.org/wiki/File:France_PACA_84_Avignon_Palais_des_Papes_01.jpg | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試16 写真（問45）
+
+ファイル：[cd74bd6d68c86cb85260b19e8cb1e13da87e2f35d03cea6f3ae20557d6f3b3e0.jpg](/question-media/cd74bd6d68c86cb85260b19e8cb1e13da87e2f35d03cea6f3ae20557d6f3b3e0.jpg)
+
+Pacificbluefilm | https://commons.wikimedia.org/wiki/User:Pacificbluefilm | Îlot dans le lagon d'Ouvéa.jpg | https://commons.wikimedia.org/wiki/File:%C3%8Elot_dans_le_lagon_d%27Ouv%C3%A9a.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試16 写真（問56）
+
+ファイル：[1a1bf99985cdb6162489e889dae1b2d05dcca1077295676814bda37873070f4e.jpg](/question-media/1a1bf99985cdb6162489e889dae1b2d05dcca1077295676814bda37873070f4e.jpg)
+
+lumoplank | https://www.flickr.com/people/199350666@N08 | Nara - Nara7620.jpg | https://commons.wikimedia.org/wiki/File:Nara_-_Nara7620.jpg | CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試16 地図（問89）
+
+ファイル：[99a3edde9b245af8aa5d8fe3549bfce2f319ec99b777e7c7e89ab06c03a62c8b.png](/question-media/99a3edde9b245af8aa5d8fe3549bfce2f319ec99b777e7c7e89ab06c03a62c8b.png)
+
+世界遺産ラボ | Natural Earth | https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson | Public Domain（地理データ） | https://www.naturalearthdata.com/about/terms-of-use/ | Natural Earthの公開地理データを用いて独自描画。
+
+### 模試17 写真（問8）
+
+ファイル：[2ba5aaac7457655392f32ee84b1967d68f380c8eda8fe4b6614d5405c23cc690.jpg](/question-media/2ba5aaac7457655392f32ee84b1967d68f380c8eda8fe4b6614d5405c23cc690.jpg)
+
+Gary Todd | https://www.flickr.com/people/101561334@N08 | Palace of Versailles Hall of Mirrors (27740136243).jpg | https://commons.wikimedia.org/wiki/File:Palace_of_Versailles_Hall_of_Mirrors_(27740136243).jpg | CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試17 写真（問11）
+
+ファイル：[753e213e8311df685f66fada92524b71dc725b3dabd2f76e51be9b3aec7d52f6.jpg](/question-media/753e213e8311df685f66fada92524b71dc725b3dabd2f76e51be9b3aec7d52f6.jpg)
+
+Dan from Brussels, Europe | https://www.flickr.com/people/21013862@N08 | Buildings in the Old City of Sana'a (2286047981).jpg | https://commons.wikimedia.org/wiki/File:Buildings_in_the_Old_City_of_Sana%27a_(2286047981).jpg | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試17 写真（問45）
+
+ファイル：[62eb7f0b00363720e3c23540b3fb106e4e5fe763ce55ef84a8d6ce36867641f3.jpg](/question-media/62eb7f0b00363720e3c23540b3fb106e4e5fe763ce55ef84a8d6ce36867641f3.jpg)
+
+Jean-Pierre Dalbéra | https://www.flickr.com/people/72746018@N00 | Le Stromboli (îles éoliennes, Italie) (7091743209).jpg | https://commons.wikimedia.org/wiki/File:Le_Stromboli_(%C3%AEles_%C3%A9oliennes,_Italie)_(7091743209).jpg | CC BY 2.0 | https://creativecommons.org/licenses/by/2.0/ | 本教材で原寸のまま掲載（縮小・トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試17 写真（問56）
+
+ファイル：[bdbf03185372cc4da249f686d756296a8e814a89700e9f80d8c1119eaf3ca9e7.jpg](/question-media/bdbf03185372cc4da249f686d756296a8e814a89700e9f80d8c1119eaf3ca9e7.jpg)
+
+Oren Rozen | https://commons.wikimedia.org/wiki/User:Poliocretes | Japan 040416 Himeji Castle 005.jpg | https://commons.wikimedia.org/wiki/File:Japan_040416_Himeji_Castle_005.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試17 地図（問89）
+
+ファイル：[9110709b2d667feef8a382ec449578a5973360b23154c815674054df449a3047.png](/question-media/9110709b2d667feef8a382ec449578a5973360b23154c815674054df449a3047.png)
+
+世界遺産ラボ | Natural Earth | https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson | Public Domain（地理データ） | https://www.naturalearthdata.com/about/terms-of-use/ | Natural Earthの公開地理データを用いて独自描画。
+
+### 模試18 写真（問8）
+
+ファイル：[1724121847fbde3a0b4f638ded26091162b4c9138eef30d968b9b212f89b2a11.jpg](/question-media/1724121847fbde3a0b4f638ded26091162b4c9138eef30d968b9b212f89b2a11.jpg)
+
+FrDr | https://commons.wikimedia.org/wiki/User:FrDr | Stocletpaleis 2026 02.jpg | https://commons.wikimedia.org/wiki/File:Stocletpaleis_2026_02.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試18 写真（問11）
+
+ファイル：[90409375e117d1b0f84255c813e147863267554c285d467e35dfa21643fc7e9e.jpg](/question-media/90409375e117d1b0f84255c813e147863267554c285d467e35dfa21643fc7e9e.jpg)
+
+Nicholas Hartmann | https://commons.wikimedia.org/wiki/User:Nhartmannphotos | Rome Colosseum exterior panorama.jpg | https://commons.wikimedia.org/wiki/File:Rome_Colosseum_exterior_panorama.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試18 衛星画像（問45）
+
+ファイル：[520f9f560bcadb368792ab492eb1517c6a1e9bd693a7a2f878d3159fd5aa451b.jpg](/question-media/520f9f560bcadb368792ab492eb1517c6a1e9bd693a7a2f878d3159fd5aa451b.jpg)
+
+Axelspace Corporation | Great Blue Hole Belize.jpg | https://commons.wikimedia.org/wiki/File:Great_Blue_Hole_Belize.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試18 写真（問56）
+
+ファイル：[146690d2f0848c3808edbaf003cc0978c709d6595e3a842ccb878f7a8826c7fd.jpg](/question-media/146690d2f0848c3808edbaf003cc0978c709d6595e3a842ccb878f7a8826c7fd.jpg)
+
+Zairon | https://commons.wikimedia.org/wiki/User:Zairon | Himeji Himeji-jo Keep Exterior East Side 01.jpg | https://commons.wikimedia.org/wiki/File:Himeji_Himeji-jo_Keep_Exterior_East_Side_01.jpg | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試18 地図（問89）
+
+ファイル：[881c8d58e54aa71b41d3882a836b5cf45415042f8f225b6848457b713645df6d.png](/question-media/881c8d58e54aa71b41d3882a836b5cf45415042f8f225b6848457b713645df6d.png)
+
+世界遺産ラボ | Natural Earth | https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson | Public Domain（地理データ） | https://www.naturalearthdata.com/about/terms-of-use/ | Natural Earthの公開地理データを用いて独自描画。
+
+### 模試19 写真（問8）
+
+ファイル：[63ec0c03a4e75851e8d5aaa39b31016426454ef19ede9664b1732713144ac4d1.jpg](/question-media/63ec0c03a4e75851e8d5aaa39b31016426454ef19ede9664b1732713144ac4d1.jpg)
+
+Diego Delso, delso.photo, License CC BY-SA 4.0 | https://delso.photo | Palacio Nacional da Pena, Sintra, Portugal, 2019-05-25, DD 76.jpg | https://commons.wikimedia.org/wiki/File:Palacio_Nacional_da_Pena,_Sintra,_Portugal,_2019-05-25,_DD_76.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試19 写真（問11）
+
+ファイル：[59d3e29afbc8997a4fad6c965e4343866d78f85ce714f16cf558aac9b0363e70.jpg](/question-media/59d3e29afbc8997a4fad6c965e4343866d78f85ce714f16cf558aac9b0363e70.jpg)
+
+SkyDreamMW | https://commons.wikimedia.org/wiki/User:SkyDreamMW | Vrihat Samrat Yantra, Jantar Mantar, Jaipur, India (SkyDreamMW).jpg | https://commons.wikimedia.org/wiki/File:Vrihat_Samrat_Yantra,_Jantar_Mantar,_Jaipur,_India_(SkyDreamMW).jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試19 写真（問45）
+
+ファイル：[c96312ebcd05c19c108f068d9ec7137822a85f108b13b9f1fc0a62a94a34f388.jpg](/question-media/c96312ebcd05c19c108f068d9ec7137822a85f108b13b9f1fc0a62a94a34f388.jpg)
+
+Samanta de Souza | https://commons.wikimedia.org/wiki/User:Snsouza | Morro do Pico na Praia da Conceição.jpg | https://commons.wikimedia.org/wiki/File:Morro_do_Pico_na_Praia_da_Concei%C3%A7%C3%A3o.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試19 写真（問56）
+
+ファイル：[f78cee9246f4a7bbb6347109dabfa8bb03b35469452e333bb8443f50821b6da6.jpg](/question-media/f78cee9246f4a7bbb6347109dabfa8bb03b35469452e333bb8443f50821b6da6.jpg)
+
+Jakub Hałun | https://commons.wikimedia.org/wiki/User:Jakubhal | Hiroshima Peace Memorial (Genbaku Dome), 20240817 1050 4231.jpg | https://commons.wikimedia.org/wiki/File:Hiroshima_Peace_Memorial_(Genbaku_Dome),_20240817_1050_4231.jpg | CC BY 4.0 | https://creativecommons.org/licenses/by/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試19 地図（問89）
+
+ファイル：[007e645c1a909cb281b5b4a4d8e9a9cf4946fa803161e4ea946ebfb930695d7d.png](/question-media/007e645c1a909cb281b5b4a4d8e9a9cf4946fa803161e4ea946ebfb930695d7d.png)
+
+世界遺産ラボ | Natural Earth | https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson ; https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_lakes.geojson | Public Domain（地理データ） | https://www.naturalearthdata.com/about/terms-of-use/ | Natural Earthの公開地理データを用いて独自描画。
+
+### 模試20 写真（問8）
+
+ファイル：[3bdbc3b8a3916fa34c7ead60abe6d4da44778cdd16ee096cf1131e4988da5cf8.jpg](/question-media/3bdbc3b8a3916fa34c7ead60abe6d4da44778cdd16ee096cf1131e4988da5cf8.jpg)
+
+Aline Henchoz / Ville de La Chaux-de-Fonds, service de la Communication | La Chaux-de-Fonds, vue de l'est.jpg | https://commons.wikimedia.org/wiki/File:La_Chaux-de-Fonds,_vue_de_l%27est.jpg | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試20 写真（問11）
+
+ファイル：[e699b81c470ac637a789ad2715b838057c03176af9916a5d4353eb2103b2e2f8.jpg](/question-media/e699b81c470ac637a789ad2715b838057c03176af9916a5d4353eb2103b2e2f8.jpg)
+
+Enfo | https://commons.wikimedia.org/wiki/User:Enfo | 043 Hospital de Sant Pau, edifici d'Administració, façana sud.JPG | https://commons.wikimedia.org/wiki/File:043_Hospital_de_Sant_Pau,_edifici_d%27Administraci%C3%B3,_fa%C3%A7ana_sud.JPG | CC BY-SA 3.0 | https://creativecommons.org/licenses/by-sa/3.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試20 写真（問45）
+
+ファイル：[466747710ba5314feb0c62e22e759f6c97ed5e3cbfb9dd23ed7dd8296a4902bb.jpg](/question-media/466747710ba5314feb0c62e22e759f6c97ed5e3cbfb9dd23ed7dd8296a4902bb.jpg)
+
+AlejandroLinaresGarcia | https://commons.wikimedia.org/wiki/User:AlejandroLinaresGarcia | ButterfliesChincua06.JPG | https://commons.wikimedia.org/wiki/File:ButterfliesChincua06.JPG | CC BY-SA 4.0 | https://creativecommons.org/licenses/by-sa/4.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試20 写真（問56）
+
+ファイル：[39e9b86e3862ff22994a411d4986e0e6dc5ec48dccf493b000064d149fdc8bc1.jpg](/question-media/39e9b86e3862ff22994a411d4986e0e6dc5ec48dccf493b000064d149fdc8bc1.jpg)
+
+Daderot | https://commons.wikimedia.org/wiki/User:Daderot | Tenryuji Garden- DSC05969.JPG | https://commons.wikimedia.org/wiki/File:Tenryuji_Garden-_DSC05969.JPG | CC0 | https://creativecommons.org/publicdomain/zero/1.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
+
+### 模試20 地図（問89）
+
+ファイル：[3a7af393a7e365f526bedc2b6f9cf70a1d273994314f1523557de08d4b5fec4a.png](/question-media/3a7af393a7e365f526bedc2b6f9cf70a1d273994314f1523557de08d4b5fec4a.png)
 
 世界遺産ラボ | Natural Earth | https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries.geojson | Public Domain（地理データ） | https://www.naturalearthdata.com/about/terms-of-use/ | Natural Earthの公開地理データを用いて独自描画。
