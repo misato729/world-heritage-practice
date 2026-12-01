@@ -40,10 +40,11 @@ const blankLabels = ['①', '②', '③', '④', '⑤', '⑥']
         <img :src="block.src" :alt="block.alt" decoding="async">
         <figcaption>
           <p v-if="block.caption" class="content-image-caption">{{ block.caption }}</p>
-          <p class="content-image-credit">{{ block.credit }}</p>
+          <p v-if="block.credit" class="content-image-credit">{{ block.credit }}</p>
+          <p v-else class="content-image-credit content-image-credit-pending">作者・出典は回答後に表示します。</p>
           <p class="content-image-links">
             <a :href="block.src" target="_blank" rel="noopener noreferrer">画像を拡大（別タブ）</a>
-            <a v-if="isHttpsAttributionUrl(block.source_url)" :href="block.source_url" target="_blank" rel="noopener noreferrer">画像の出典</a>
+            <a v-if="block.credit && isHttpsAttributionUrl(block.source_url)" :href="block.source_url" target="_blank" rel="noopener noreferrer">画像の出典</a>
             <a v-if="isHttpsAttributionUrl(block.license_url)" :href="block.license_url" target="_blank" rel="noopener noreferrer">{{ block.license_label }}</a>
           </p>
         </figcaption>

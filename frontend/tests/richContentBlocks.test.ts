@@ -7,6 +7,7 @@ import { compileScript, parse } from 'vue/compiler-sfc'
 import ts from 'typescript'
 import { EXAM_CONFIG } from '../shared/examConfig.ts'
 import * as content from '../shared/schemas/content.ts'
+import { concealImageAttributions, imageAttributions, revealImageAttributions } from '../shared/imageAttribution.ts'
 import { createTestQuestion } from '../test-support/question-fixture.ts'
 
 const image: content.Block = {
@@ -101,4 +102,26 @@ test('image output keeps complete credit, safe attribution links and the origina
   assert.match(html, /CC BY 4.0/)
   const unsafePreview = await render([{ ...image, src: 'https://example.org/tracker.jpg' }, { ...image, source_url: 'javascript:alert(1)', license_url: 'data:text/html,unsafe' }])
   assert.doesNotMatch(unsafePreview, /tracker|javascript:|data:text/)
+})
+
+test('withheld image credits show a notice and no source link until the answer restores the matching image', async () => {
+  const blocks: content.Block[] = [passage, image]
+  const concealed = concealImageAttributions(blocks)
+  assert.equal('credit' in concealed[1]!, false)
+  assert.equal('source_url' in concealed[1]!, false)
+  assert.deepEqual(concealed[0], passage)
+  const pending = await render(concealed)
+  assert.match(pending, /作者・出典は回答後に表示します。/)
+  assert.doesNotMatch(pending, /Example photographer|画像の出典|example\.org\/image/)
+  assert.match(pending, /CC BY 4.0/)
+  assert.match(pending, /画像を拡大（別タブ）/)
+  const attributions = imageAttributions(blocks)
+  assert.deepEqual(attributions, [{ block_index: 1, src: image.src, credit: image.credit, source_url: image.source_url }])
+  assert.deepEqual(revealImageAttributions(concealed, attributions), blocks)
+  assert.deepEqual(revealImageAttributions(concealed, [{ ...attributions[0]!, src: `/question-media/${'c'.repeat(64)}.jpg` }]), concealed)
+  assert.deepEqual(revealImageAttributions(concealed, [{ ...attributions[0]!, block_index: 0 }]), concealed)
+  const revealed = await render(revealImageAttributions(concealed, attributions))
+  assert.match(revealed, /© Example photographer/)
+  assert.match(revealed, /画像の出典/)
+  assert.doesNotMatch(revealed, /回答後に表示/)
 })

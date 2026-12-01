@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Block as ContentBlock } from '../../../../shared/schemas/content.ts'
+import { revealImageAttributions, type ImageAttribution } from '../../../../shared/imageAttribution.ts'
 import { filterReviewPositions } from '~/utils/reviewPositions'
 const { grade, EXAM_CATALOG, QUESTIONS_PER_EXAM, FREE_EXAM_MAX } = useGrade()
 const lastAnsweredGrade = useCookie<string | null>('heritage-last-answered-grade', { sameSite: 'lax', maxAge: 31536000 })
@@ -34,6 +35,7 @@ type AnswerResult = {
   is_correct: boolean
   correct_choice: Choice
   explanation_blocks: ContentBlock[]
+  image_attributions?: ImageAttribution[]
   source_text: string | null
   answer_history_id: number | null
 }
@@ -45,6 +47,7 @@ type AnswerHistoryDetail = {
   is_correct: boolean
   correct_choice: Choice
   explanation_blocks: ContentBlock[]
+  image_attributions?: ImageAttribution[]
   source_text: string | null
 }
 
@@ -189,6 +192,13 @@ const favoriteModalOpen = ref(false)
 const favoriteModalCloseButton = ref<HTMLButtonElement | null>(null)
 const restoredHistoryId = ref<number | null>(null)
 
+// Image credits arrive only with the answer, and only for the question they were returned for.
+const questionBlocks = computed<ContentBlock[]>(() => {
+  const current = question.value
+  if (!current) return []
+  const answered = answerResult.value?.question_id === current.id ? answerResult.value.image_attributions : undefined
+  return revealImageAttributions(current.content_blocks, answered)
+})
 const majorCategoryLabel = computed(() => (
   MAJOR_CATEGORIES.find(item => item.value === question.value?.major_category_code)?.label
   ?? question.value?.major_category_code
@@ -359,6 +369,7 @@ const restoreAnswerHistory = async () => {
       is_correct: history.is_correct,
       correct_choice: history.correct_choice,
       explanation_blocks: history.explanation_blocks,
+      image_attributions: history.image_attributions,
       source_text: history.source_text,
       answer_history_id: history.id,
     }
@@ -504,7 +515,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleFavoriteModalK
 
       <section class="question-panel">
         <div class="question-text">
-          <QuestionContentBlocks :key="question.id" :blocks="question.content_blocks" />
+          <QuestionContentBlocks :key="question.id" :blocks="questionBlocks" />
         </div>
 
         <div class="choices" role="radiogroup" aria-label="選択肢">

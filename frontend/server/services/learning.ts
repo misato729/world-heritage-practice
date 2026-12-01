@@ -4,6 +4,7 @@ import { hasPaidAccess, type User } from '../core/auth.ts'
 import { configuration, freeExamMax, paymentsEnabled } from '../core/config.ts'
 import { getDatabase, Prisma, query, record, transaction, type Database } from '../core/db.ts'
 import { fail } from '../core/errors.ts'
+import { concealImageAttributions, imageAttributions } from '../../shared/imageAttribution.ts'
 import { excerptFrom, integer, sanitizeQuestionInput } from './learning-validation.ts'
 import { deleteQuestion, loadQuestion, saveQuestion, type ChoiceRecord, type QuestionRecord } from './learning-writer.ts'
 
@@ -47,7 +48,7 @@ export async function authorizeExam(examNumber: number, user: User | null, db?: 
 
 async function serializePublicQuestion(question: QuestionRecord, user: User | null, db: Database) {
   const payload: Record<string, unknown> = { id: question.id, exam_number: question.exam_number,
-    question_number: question.question_number, content_blocks: question.content_blocks,
+    question_number: question.question_number, content_blocks: concealImageAttributions(question.content_blocks),
     major_category_code: question.major_category_code, category_code: question.category_code,
     choices: question.choices.map(serializeChoice) }
   if (user) {
@@ -107,6 +108,7 @@ export async function answerQuestion(id: number, selectedChoiceId: unknown, user
       created_at: new Date(), updated_at: new Date() }, select: { id: true } })) : null
     return { data: { question_id: question.id, selected_choice_id: selected.id, is_correct: isCorrect,
       correct_choice: serializeChoice(correct), explanation_blocks: question.explanation_blocks,
+      image_attributions: imageAttributions(question.content_blocks),
       source_text: question.source_text, answer_history_id: history?.id ?? null } }
   }, db)
 }
@@ -162,7 +164,8 @@ export async function getHistory(id: number, user: User | null, db: Database = g
   const correct = await db.questionChoice.findFirst({ where: { question_id: row.question.id, is_correct: true } })
   if (!correct) return notFound()
   return { data: { ...serializeHistory(row, await hasPaidAccess(current, db)), correct_choice: serializeChoice(record(correct) as unknown as ChoiceRecord),
-    explanation_blocks: row.question.explanation_blocks, source_text: row.question.source_text } }
+    explanation_blocks: row.question.explanation_blocks, image_attributions: imageAttributions(row.question.content_blocks),
+    source_text: row.question.source_text } }
 }
 
 type FavoriteRow = { id: number, created_at: Date | string, question: Omit<QuestionRecord, 'choices'> }

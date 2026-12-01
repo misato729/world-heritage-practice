@@ -17,7 +17,7 @@
 - 実行構成はNuxt 4 / NitroのTypeScript API（`frontend/server/`）とPostgreSQL 16とし、Ruby/Railsは使用しない。開発環境は独立したComposeプロジェクトとDBを使用する。
 - 試験固有値の正本は`config/exam.json`、教材・初期問題の正本は`content/questions.json`とする。設定変更時はフロント・API・DB制約・テストを整合させる。
 - 設定・問題・表示ブロックの基本形式は`frontend/shared/`のZodスキーマを正本とし、CLIと実行時で別の検証ルールを作らない。`config/exam.schema.json`は生成物とし、ルール変更時は`npm run schema:generate`と`npm run schema:check`を実行する。
-- 問題・解説は`content_blocks`とし、回答前のAPIから正答・解説を返さない。
+- 問題・解説は`content_blocks`とし、回答前のAPIから正答・解説、画像のクレジット・出典URLを返さない。画像のクレジットは回答・解答履歴の応答で返し、回答後に表示する。
 
 ### 認証・API・フォーム
 

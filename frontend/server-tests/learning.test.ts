@@ -125,6 +125,27 @@ test('anonymous exercise never exposes answer fields until answering and rejects
   assert.equal(rows[0]!.total, 0)
 }))
 
+test('image credits and source URLs stay withheld until answering, then return for the matching image blocks', integration, async () => isolated(async (db, exam) => {
+  const image = { type: 'image' as const, src: `/question-media/${'b'.repeat(64)}.jpg`, alt: '写真', caption: null,
+    credit: 'Photographer | Revealing file title.jpg', source_url: 'https://commons.wikimedia.org/wiki/File:Revealing_file_title.jpg',
+    license_label: 'CC BY-SA 4.0', license_url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
+  const question = await saveQuestion(input({ exam_number: exam, content_blocks: [{ type: 'text', text: 'Sample question' }, image] }), { db })
+  const owner = await user(db)
+  for (const response of [await getQuestion(question.id, null, db), await getQuestion(question.id, owner, db), await nextQuestion({ exam_number: exam }, null, db)]) {
+    const serialized = JSON.stringify(response)
+    assert.equal(serialized.includes('Revealing'), false)
+    const shown = (response.data.content_blocks as Record<string, unknown>[])[1]!
+    assert.deepEqual(Object.keys(shown).sort(), ['alt', 'caption', 'license_label', 'license_url', 'src', 'type'])
+  }
+  const expected = [{ block_index: 1, src: image.src, credit: image.credit, source_url: image.source_url }]
+  assert.deepEqual((await answerQuestion(question.id, question.choices[0]!.id, null, db)).data.image_attributions, expected)
+  const answered = await answerQuestion(question.id, question.choices[1]!.id, owner, db)
+  assert.deepEqual(answered.data.image_attributions, expected)
+  assert.deepEqual((await getHistory(answered.data.answer_history_id!, owner, db)).data.image_attributions, expected)
+  assert.equal(JSON.stringify((await listHistory(owner, {}, db)).data).includes('Revealing'), false)
+  assert.deepEqual((await loadQuestion(question.id, db)).content_blocks[1], image)
+}))
+
 test('next-question selection is ordered and validates parameters without returning private content', integration, async () => isolated(async (db, exam) => {
   const first = await saveQuestion(input({ exam_number: exam }), { db })
   await saveQuestion(input({ exam_number: exam, question_number: 2, publication_status: 'private' }), { db })
