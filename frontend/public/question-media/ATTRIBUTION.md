@@ -440,6 +440,12 @@ Zairon | https://commons.wikimedia.org/wiki/User:Zairon | Graz Schloss Eggenberg
 
 ### 模試15 写真（問45）
 
+ファイル：[cb6c58e9ee525537727f2b174fd3b10f99f7e61a0ffa23b6fb1f79121fb6ecf8.jpg](/question-media/cb6c58e9ee525537727f2b174fd3b10f99f7e61a0ffa23b6fb1f79121fb6ecf8.jpg)
+
+Hawai‘i Volcanoes NPS（NPS Photo/Jamie Richards） | https://www.flickr.com/people/144356245@N06/ | Kīlauea Summit View (48719626328).jpg | https://commons.wikimedia.org/wiki/File:K%C4%ABlauea_Summit_View_(48719626328).jpg | Public Domain（PD-USGov-NPS） | https://commons.wikimedia.org/wiki/Template:PD-USGov-NPS | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真は上記のとおりパブリックドメインです。
+
+### 模試15 写真（問45、2026年12月1日の差し替え前）
+
 ファイル：[fb09a97808b3a7f1dae504c45081e6455e0524c81895c3f012f848e516719981.jpg](/question-media/fb09a97808b3a7f1dae504c45081e6455e0524c81895c3f012f848e516719981.jpg)
 
 Ken Lund | https://www.flickr.com/people/75683070@N00 | Sulphur Dioxide Plume from Halemaumau Crater, Kīlauea Caldera, Hawaiʻi Volcanoes National Park, Hawaii (4528644995).jpg | https://commons.wikimedia.org/wiki/File:Sulphur_Dioxide_Plume_from_Halemaumau_Crater,_K%C4%ABlauea_Caldera,_Hawai%CA%BBi_Volcanoes_National_Park,_Hawaii_(4528644995).jpg | CC BY-SA 2.0 | https://creativecommons.org/licenses/by-sa/2.0/ | 本教材で長辺1600pxへ縮小（トリミング・色調補正なし）。写真には上記の利用許諾条件が適用されます。
