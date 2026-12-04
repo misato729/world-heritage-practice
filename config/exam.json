@@ -13,7 +13,7 @@
     "overview": [
       {
         "title": "級別の演習",
-        "body": "1級は90問、準1級・2級は60問の模試構成です。現在は1級・2級の模試1〜20と、準1級の模試1〜10を公開しています。"
+        "body": "1級は90問、準1級・2級は60問の模試構成です。各級とも模試1〜20を公開しています。"
       },
       {
         "title": "学習範囲",
@@ -167,7 +167,7 @@
       "label": "準1級",
       "questions_per_exam": 60,
       "free_exam_count": 2,
-      "available_exam_count": 10,
+      "available_exam_count": 20,
       "primary_color": "#86438f"
     },
     {

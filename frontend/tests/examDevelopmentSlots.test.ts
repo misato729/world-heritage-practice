@@ -20,7 +20,7 @@ test('the per-grade number of selectable mocks is optional and is a whole number
   assert.throws(() => parseExamConfig(invalid))
   const fraction = structuredClone(EXAM_CONFIG); fraction.grades[0]!.available_exam_count = 1.5
   assert.throws(() => parseExamConfig(fraction))
-  assert.equal(EXAM_CONFIG.grades.find(g => g.code === 'pre1')!.available_exam_count, 10)
+  assert.equal(EXAM_CONFIG.grades.find(g => g.code === 'pre1')!.available_exam_count, 20)
   assert.equal(EXAM_CONFIG.grades.find(g => g.code === '1')!.available_exam_count, 20)
 })
 
