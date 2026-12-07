@@ -1,4 +1,4 @@
-FROM node:24-alpine AS base
+FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS base
 RUN apk add --no-cache postgresql16-client
 WORKDIR /workspace/frontend
 COPY frontend/package*.json ./
