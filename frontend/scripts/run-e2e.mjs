@@ -33,6 +33,7 @@ try {
   ]
   for (const args of commands) {
     if (interrupted) break
+    if (args[0] === 'node_modules/@playwright/test/cli.js') env.EXAM_E2E_ADMIN_PASSWORD = randomBytes(32).toString('hex')
     child = spawn(process.execPath, args, { cwd: fileURLToPath(new URL('../', import.meta.url)), env, stdio: 'inherit' })
     const [code] = await once(child, 'exit')
     child = undefined

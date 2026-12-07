@@ -246,3 +246,13 @@ model Subscription {
  user User @relation(fields:[user_id], references:[id], onDelete: Restrict)
  @@map("subscriptions")
 }
+
+model ServiceUpdate {
+  id           Int      @id @default(autoincrement())
+  published_on DateTime @db.Date
+  content      String   @db.Text
+  lock_version Int      @default(0)
+
+  @@index([published_on, id])
+  @@map("service_updates")
+}

@@ -272,3 +272,34 @@ test('Portal requests are rate limited before creating further provider sessions
   for (let i = 0; i < 10; i++) assert.equal((await request('/payments/portal', { method: 'POST', cookie: session.cookie, body: {} })).status, 409)
   assert.equal((await request('/payments/portal', { method: 'POST', cookie: session.cookie, body: {} })).status, 429)
 })
+
+test('service news is public across grades, but edits require current admin rights and the current version', integration, async () => {
+  const { cookie, email } = await account()
+  const admin = '/admin/updates'
+  const body = { published_on: '2080-02-29', content: '  合成のお知らせ  ' }
+  assert.equal((await request(admin)).status, 401)
+  assert.equal((await request(admin, { cookie, method: 'POST', body })).status, 403)
+  await query("UPDATE users SET role='admin' WHERE email=$1", [email])
+  const ids: number[] = []
+  try {
+    for (const invalid of [{ ...body, published_on: '2081-02-29' }, { ...body, content: '  ' }, { ...body, content: '字'.repeat(2001) }]) {
+      assert.equal((await request(admin, { method: 'POST', cookie, body: invalid })).status, 422)
+    }
+    for (let i = 0; i < 2; i++) {
+      const created = await request(admin, { method: 'POST', cookie, body })
+      assert.equal(created.status, 201)
+      ids.push(created.body.data.id)
+    }
+    const list = await request('/updates?grade=pre1')
+    assert.deepEqual(list.body.data.slice(0, 2), [...ids].reverse().map(id => ({ id, content: body.content.trim(), published_on: body.published_on })))
+    const path = admin + '/' + ids[0]
+    const edit = { method: 'PATCH', cookie, body: { ...body, lock_version: 0, content: '変更後' } }
+    assert.deepEqual((await Promise.all([request(path, edit), request(path, edit)])).map(r => r.status).sort(), [204, 409])
+    assert.equal((await request(path, { method: 'DELETE', cookie, body: { lock_version: 0 } })).status, 409)
+    assert.equal((await request(path, { method: 'DELETE', cookie, body: { lock_version: 1 } })).status, 204)
+    await query("UPDATE users SET role='user' WHERE email=$1", [email])
+    assert.equal((await request(admin, { cookie })).status, 403)
+  } finally {
+    await query('DELETE FROM service_updates WHERE id=ANY($1)', [ids])
+  }
+})

@@ -13,6 +13,19 @@ import {
 
 type LauncherMode = 'exam' | 'conditions' | 'incorrect'
 
+import type { PublishedUpdate } from '../../shared/schemas/service-update'
+const { $api: api } = useNuxtApp()
+const { data: updates, status: updatesStatus, refresh: reloadUpdates } = useAsyncData(
+  'service-updates', () => api<{ data: PublishedUpdate[] }>('/api/v1/updates'), { server: false },
+)
+
+const initialUpdateCount = 10
+const showAllUpdates = ref(false)
+const visibleUpdates = computed(() => {
+  const items = updates.value?.data ?? []
+  return showAllUpdates.value ? items : items.slice(0, initialUpdateCount)
+})
+
 const title = SITE.name
 const description = SITE.description
 
@@ -31,7 +44,6 @@ const selectionSchema = createPracticeSelectionSchema(config)
 const conditionForm = useTemplateRef('conditionForm')
 
 const { user, sessionVersion } = useAuth()
-const { $api: api } = useNuxtApp()
 const startingPractice = ref(false)
 const startError = ref('')
 let active = true
@@ -380,6 +392,27 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
         </div>
       </dl>
     </section>
+
+    <section class="home-section updates-section" aria-labelledby="updates-title">
+      <div class="section-title"><h2 id="updates-title" class="section-heading">更新履歴</h2></div>
+      <p v-if="updatesStatus === 'pending' || updatesStatus === 'idle'" role="status">更新履歴を読み込んでいます。</p>
+      <div v-else-if="updatesStatus === 'error'" role="alert">
+        更新履歴を読み込めませんでした。<button class="secondary-link" type="button" @click="reloadUpdates()">再読み込み</button>
+      </div>
+      <ul v-else-if="updates?.data.length" class="update-list">
+        <li v-for="item in visibleUpdates" :key="item.id">
+          <time :datetime="item.published_on">{{ item.published_on.replaceAll('-', '/') }}</time>
+          <p>{{ item.content }}</p>
+        </li>
+      </ul>
+      <p v-else>更新履歴はありません。</p>
+      <button
+        v-if="updatesStatus === 'success' && (updates?.data.length ?? 0) > initialUpdateCount && !showAllUpdates"
+        class="secondary-link more-updates"
+        type="button"
+        @click="showAllUpdates = true"
+      >さらに表示</button>
+    </section>
   </div>
 </template>
 
@@ -546,11 +579,12 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
 .home-section { padding: 62px clamp(28px, 6vw, 86px); }
 .section-title { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
 .section-title h2 { margin: 0; font-size: 30px; }
+.more-updates { margin-top: 18px; }
 .updates-section { background: var(--theme-soft); }
-.update-list { border-top: 1px solid var(--line); }
-.update-list article { min-height: 68px; display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 18px; border-bottom: 1px solid var(--line); }
+.update-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.update-list li { min-height: 68px; display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 18px; border-bottom: 1px solid var(--line); }
 .update-list time { color: var(--teal-dark); font-weight: 800; }
-.update-list p { margin: 0; color: var(--muted); }
+.update-list p { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; color: var(--muted); }
 .policy-section {
   scroll-margin-top: calc(var(--site-navigation-height, var(--header-height)) + 20px);
   background: #fff;
@@ -617,7 +651,7 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
   .overview-section { min-height: auto; padding: 36px 20px; }
   .overview-actions { align-items: stretch; flex-direction: column; }
   .home-section { padding: 44px 20px; }
-  .update-list article { grid-template-columns: 1fr; gap: 5px; padding: 15px 0; }
+  .update-list li { grid-template-columns: 1fr; gap: 5px; padding: 15px 0; }
   .usage-row { padding: 22px 0; }
 }
 @media (max-width: 640px) { .launcher-tabs button { flex-direction: column; gap: 4px; padding: 8px 2px; font-size: .8125rem; line-height: 1.4; } }

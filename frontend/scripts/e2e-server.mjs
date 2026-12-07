@@ -59,6 +59,10 @@ try {
   created = true
   checkShutdown()
   await run(['--experimental-strip-types', 'server/operations/cli.ts', 'db:migrate'], env)
+  await run(['--experimental-strip-types', 'server/operations/cli.ts', 'admin:create'], {
+    ...env, ADMIN_EMAIL: 'updates-admin@example.test', ADMIN_PASSWORD: process.env.EXAM_E2E_ADMIN_PASSWORD,
+    ADMIN_NAME: '検証管理者',
+  })
   for (const grade of ['2', 'pre1', '1']) {
     const { questions: gradeQuestions } = loadE2EFixture(grade)
     await writeFile(fixturePath, JSON.stringify({ schema_version: 1, questions: gradeQuestions }), { mode: 0o600 })
