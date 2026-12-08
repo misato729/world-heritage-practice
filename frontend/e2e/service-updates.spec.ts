@@ -46,7 +46,7 @@ test('administrators manage news shared by every grade, preserving unrelated dra
   }
 })
 
-test('home shows the latest ten updates and expands the rest on demand', async ({ page }) => {
+test('home shows the latest five updates and expands the rest on demand', async ({ page }) => {
   const items = Array.from({ length: 22 }, (_, i) => ({
     id: 22 - i, published_on: '2026-12-01', content: `お知らせ ${22 - i}`,
   }))
@@ -56,12 +56,12 @@ test('home shows the latest ten updates and expands the rest on demand', async (
   const news = page.getByRole('region', { name: '更新履歴' })
   const rows = news.locator('li p')
   const more = news.getByRole('button', { name: 'さらに表示' })
-  await expect(rows).toHaveText(items.slice(0, 10).map(item => item.content))
+  await expect(rows).toHaveText(items.slice(0, 5).map(item => item.content))
   await more.click()
   await expect(rows).toHaveText(items.map(item => item.content))
   await expect(more).toHaveCount(0)
-  count = 10
+  count = 5
   await page.reload()
-  await expect(rows).toHaveCount(10)
+  await expect(rows).toHaveCount(5)
   await expect(more).toHaveCount(0)
 })

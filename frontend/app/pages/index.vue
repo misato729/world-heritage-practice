@@ -19,7 +19,7 @@ const { data: updates, status: updatesStatus, refresh: reloadUpdates } = useAsyn
   'service-updates', () => api<{ data: PublishedUpdate[] }>('/api/v1/updates'), { server: false },
 )
 
-const initialUpdateCount = 10
+const initialUpdateCount = 5
 const showAllUpdates = ref(false)
 const visibleUpdates = computed(() => {
   const items = updates.value?.data ?? []
