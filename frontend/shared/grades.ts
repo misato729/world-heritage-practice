@@ -8,5 +8,5 @@ export function parseGrade(value: unknown): Grade {
 }
 export function gradeConfig(grade: Grade, base: ExamConfiguration = EXAM_CONFIG): ExamConfiguration {
  const selected = base.grades.find(g => g.code === grade)!
- return { ...base, site: { ...base.site, primary_color: selected.primary_color ?? base.site.primary_color }, payments: { ...base.payments, free_exam_count: selected.free_exam_count ?? base.payments.free_exam_count }, exam: { ...base.exam, questions_per_exam: grade === '2' ? base.exam.questions_per_exam : selected.questions_per_exam } }
+ return { ...base, site: { ...base.site, primary_color: selected.primary_color ?? base.site.primary_color }, payments: { ...base.payments, free_exam_count: selected.free_exam_count ?? base.payments.free_exam_count }, exam: { ...base.exam, set_count: selected.set_count ?? base.exam.set_count, questions_per_exam: grade === '2' ? base.exam.questions_per_exam : selected.questions_per_exam } }
 }

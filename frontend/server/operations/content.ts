@@ -5,7 +5,7 @@ import { lstat, readFile, mkdtemp, writeFile, link, rm } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { query, transaction, getDatabase, record, type Database } from '../core/db.ts'
-import { environment, configuration } from '../core/config.ts'
+import { environment, configuration, examSetCount } from '../core/config.ts'
 import { ContentValidationError, contentDocumentSchema, parseQuestionArchiveEntries, type QuestionInput } from '../../shared/schemas/content.ts'
 import { materialDigest, saveQuestion, setExamsPublication, validateCompleteExam } from '../services/learning-writer.ts'
 
@@ -197,12 +197,13 @@ export function parseExamNumbers(value: string | undefined): number[] {
   const text = (value ?? '').trim()
   const range = /^(\d{1,4})-(\d{1,4})$/.exec(text)
   const [low, high] = range ? [Number(range[1]), Number(range[2])] : [0, 0]
+  const max = examSetCount()
   // Check bounds before building a range so oversized input cannot allocate.
-  const numbers = range ? (low >= 1 && high <= configuration.exam.set_count && low <= high ? Array.from({ length: high - low + 1 }, (_, i) => low + i) : [])
+  const numbers = range ? (low >= 1 && high <= max && low <= high ? Array.from({ length: high - low + 1 }, (_, i) => low + i) : [])
     : /^\d{1,4}(,\d{1,4})*$/.test(text) ? text.split(',').map(Number) : []
   if (!numbers.length || new Set(numbers).size !== numbers.length ||
-      numbers.some(n => !Number.isSafeInteger(n) || n < 1 || n > configuration.exam.set_count)) {
-    throw new OperationError(`対象の模試番号を1〜${configuration.exam.set_count}の範囲（例：11-20）で指定してください`)
+      numbers.some(n => !Number.isSafeInteger(n) || n < 1 || n > max)) {
+    throw new OperationError(`対象の模試番号を1〜${max}の範囲（例：11-20）で指定してください`)
   }
   return numbers.sort((a, b) => a - b)
 }
@@ -216,7 +217,7 @@ export async function setExamPublication(options: PublicationOptions, existing?:
   if (!publicationStatuses.includes(options.status as typeof publicationStatuses[number])) throw new OperationError('公開状態はdraft・published・privateから指定してください')
   const status = options.status as typeof publicationStatuses[number]
   const exams = options.exams ?? []
-  if (!exams.length || exams.some(n => !Number.isSafeInteger(n) || n < 1 || n > configuration.exam.set_count) || new Set(exams).size !== exams.length) {
+  if (!exams.length || exams.some(n => !Number.isSafeInteger(n) || n < 1 || n > examSetCount()) || new Set(exams).size !== exams.length) {
     throw new OperationError('対象の模試番号を指定してください')
   }
   for (const hash of [options.beforeSha256, options.afterSha256]) {

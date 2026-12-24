@@ -15,7 +15,7 @@ process.env.APP_ENV = 'test'
 if (process.env.TEST_DATABASE_URL) process.env.DATABASE_URL = process.env.TEST_DATABASE_URL
 const hasDatabase = Boolean(process.env.DATABASE_URL || process.env.PGHOST)
 const originalConfiguration = structuredClone(configuration)
-const configFor = (changes: Partial<ExamConfiguration> = {}): ExamConfiguration => ({ ...structuredClone(originalConfiguration), grades: originalConfiguration.grades.map(({ free_exam_count, ...grade }) => grade), ...changes })
+const configFor = (changes: Partial<ExamConfiguration> = {}): ExamConfiguration => ({ ...structuredClone(originalConfiguration), grades: originalConfiguration.grades.map(({ free_exam_count, set_count, ...grade }) => grade), ...changes })
 const apiError = (status: number) => (error: unknown) => error instanceof ApiError && error.status === status
 
 function input(overrides: Partial<QuestionInput> = {}, config = configuration): QuestionInput {

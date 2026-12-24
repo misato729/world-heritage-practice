@@ -6,6 +6,8 @@ import { currentGrade } from './grade.ts'
 export let configuration = EXAM_CONFIG
 export let paymentsEnabled = configuration.payments.enabled
 export const freeExamMax = () => gradeConfig(currentGrade(), configuration).payments.free_exam_count
+/** Highest mock number of the current grade: its own set_count, or the common one. */
+export const examSetCount = () => gradeConfig(currentGrade(), configuration).exam.set_count
 export const environment = () => process.env.APP_ENV || process.env.NODE_ENV || 'development'
 export function setConfigurationForTesting(next: ExamConfiguration) {
   if (environment() !== 'test') throw new Error('Configuration injection is test-only')
