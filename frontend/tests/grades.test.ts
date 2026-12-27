@@ -31,7 +31,7 @@ test('grade palettes and free boundaries share one configuration and validate bo
 })
 
 test('a grade may raise its own highest mock number without changing the other grades', () => {
- for (const [grade, max] of [['2',20],['pre1',20],['1',25]] as const) {
+ for (const [grade, max] of [['2',20],['pre1',20],['1',30]] as const) {
   const config = gradeConfig(grade)
   assert.equal(config.exam.set_count, max)
   assert.equal(createExamCatalog(config).length, max)
@@ -47,9 +47,9 @@ test('a grade may raise its own highest mock number without changing the other g
  const common = structuredClone(EXAM_CONFIG)
  for (const grade of common.grades) delete grade.set_count
  assert.deepEqual(parseExamConfig(common).grades.map(g => gradeConfig(g.code, common).exam.set_count), [20, 20, 20])
- const free = structuredClone(EXAM_CONFIG); free.grades[2]!.free_exam_count = 25
- assert.equal(parseExamConfig(free).grades[2]!.free_exam_count, 25)
- free.grades[2]!.free_exam_count = 26
+ const free = structuredClone(EXAM_CONFIG); free.grades[2]!.free_exam_count = 30
+ assert.equal(parseExamConfig(free).grades[2]!.free_exam_count, 30)
+ free.grades[2]!.free_exam_count = 31
  assert.throws(() => parseExamConfig(free), /free_exam_count/)
  for (const value of [0, 1.5, -1]) {
   const invalid = structuredClone(EXAM_CONFIG); invalid.grades[2]!.set_count = value
