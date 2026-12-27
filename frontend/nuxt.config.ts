@@ -29,6 +29,9 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/grade2': { prerender: true },
+    '/pre1': { prerender: true },
+    '/grade1': { prerender: true },
     '/commercial-disclosure': { prerender: true },
     // User-specific application screens do not benefit from server rendering.
     '/practice/**': { ssr: false, headers: { 'X-Robots-Tag': 'noindex, nofollow' } },

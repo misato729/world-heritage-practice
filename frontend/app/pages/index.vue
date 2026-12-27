@@ -26,12 +26,16 @@ const visibleUpdates = computed(() => {
   return showAllUpdates.value ? items : items.slice(0, initialUpdateCount)
 })
 
-const title = SITE.name
-const description = SITE.description
+const freeCount = Math.min(FREE_EXAM_MAX, AVAILABLE_EXAM_MAX)
+const canStart = freeCount > 0 && !SITE.notice
+const title = `${SITE.exam_name}の模擬試験・分野別問題｜${SITE.name}`
+const description = `${SITE.description}模試や分野を選び、1問ごとに解説を確認できます。` + (canStart ? '無料模試は登録不要です。' : '')
+useHead({ link: [{ rel: 'canonical', href: publicOrigin + '/' }] })
 
 useSeoMeta({
   title,
   description,
+  ogUrl: publicOrigin + '/',
   ogTitle: title,
   ogDescription: description,
 })
@@ -185,21 +189,19 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
   <div class="home-main">
     <section class="overview-section">
       <div class="overview-copy">
-        <p class="heritage-eyebrow">{{ gradeLabel }}｜世界遺産検定 1級・準1級・2級の学習サイト</p>
-        <h1 class="section-heading">
-          <span>{{ SITE.tagline }}</span>
-        </h1>
-        <p>
-          {{ SITE.description }}
+        <p class="heritage-eyebrow">世界遺産検定 {{ gradeLabel }}</p>
+        <h1>模試と分野別問題で学ぶ</h1>
+        <p class="overview-detail">
+          <strong v-if="canStart">模試{{ freeCount }}回分を登録なしで無料演習。</strong>
+          1回{{ QUESTIONS_PER_EXAM }}問。1問ごとに解説を読めます。
         </p>
         <div class="overview-actions">
+          <GradeLink v-if="canStart" class="primary-link" :to="examTarget(1)">
+            {{ gradeLabel }}の無料模試を始める<UIcon name="i-lucide-arrow-right" aria-hidden="true" />
+          </GradeLink>
           <GradeLink class="secondary-link" to="/exam-overview">試験概要を見る</GradeLink>
         </div>
-        <ul class="heritage-highlights" aria-label="学習のテーマ">
-          <li><UIcon name="i-lucide-landmark" />歴史と文化</li>
-          <li><UIcon name="i-lucide-leaf" />自然と生態系</li>
-          <li><UIcon name="i-lucide-globe" />世界とのつながり</li>
-        </ul>
+        <GuideNav />
       </div>
     </section>
 
@@ -418,8 +420,6 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
 
 <style scoped>
 .heritage-eyebrow { margin: 0 0 14px; color: var(--teal-dark); font-size: 13px; font-weight: 800; letter-spacing: .08em; }
-.heritage-highlights { display: flex; flex-wrap: wrap; gap: 12px 22px; padding: 0; margin: 26px 0 0; list-style: none; color: var(--teal-dark); font-size: 13px; font-weight: 700; }
-.heritage-highlights li { display: inline-flex; align-items: center; gap: 7px; }
 .preparation-notice { display: flex; align-items: flex-start; gap: 14px; margin: 0 clamp(18px, 6vw, 86px) 34px; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--theme-soft); }
 .preparation-notice > :deep(svg) { flex-shrink: 0; width: 24px; height: 24px; color: var(--teal-dark); }
 .preparation-notice h2 { margin: 0 0 7px; font-size: 17px; }
@@ -427,12 +427,12 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
 .home-main { min-width: 0; background: var(--theme-soft); }
 .practice-launcher {
   scroll-margin-top: calc(var(--site-navigation-height, var(--header-height)) + 20px);
-  padding: 52px clamp(28px, 6vw, 86px) 58px;
+  padding: 32px clamp(28px, 6vw, 86px) 58px;
   border-top: 1px solid var(--line);
   background: var(--theme-soft);
 }
 .launcher-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; }
-.launcher-heading h2 { margin: 0; font-size: 30px; line-height: 1.3; }
+.launcher-heading h2 { margin: 0; font-size: clamp(22px, 4vw, 30px); font-weight: 800; line-height: 1.3; }
 .launcher-heading > p { max-width: 480px; margin: 0; color: var(--muted); line-height: 1.8; }
 .section-heading { display: flex; align-items: center; gap: 10px; }
 .section-heading::before { content: ''; flex: 0 0 4px; width: 4px; height: 26px; background: var(--teal-dark); }
@@ -567,15 +567,15 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
 .subject-label { white-space: nowrap; }
 .overview-section {
   min-height: 280px;
-  padding: 52px clamp(28px, 6vw, 86px);
+  padding: 32px clamp(28px, 6vw, 86px);
   display: flex;
   align-items: center;
   background: #fff;
 }
 .overview-copy { max-width: 680px; }
-.overview-copy h1 { margin: 0; font-size: 30px; line-height: 1.3; }
-.overview-copy > p { margin: 22px 0 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
-.overview-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.overview-copy h1 { margin: 0; font-size: clamp(22px, 4vw, 30px); font-weight: 800; line-height: 1.3; }
+.overview-detail { margin: 12px 0 0; color: var(--muted); font-size: 16px; line-height: 1.9; }
+.overview-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 10px; }
 .home-section { padding: 62px clamp(28px, 6vw, 86px); }
 .section-title { display: flex; align-items: baseline; gap: 14px; margin-bottom: 26px; }
 .section-title h2 { margin: 0; font-size: 30px; }
