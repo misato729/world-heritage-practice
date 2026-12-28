@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
+import { heritageNamesSchema } from '../shared/schemas/heritage-names.ts'
 import { convertUnescoRecord, heritageSiteDataSchema } from '../shared/schemas/heritage-site.ts'
 
 // Synthetic record in the shape of UNESCO's whc001 export; values are not real data.
@@ -41,8 +42,10 @@ test('the map key is public runtime configuration and is not written into the so
 
 test('map search combines Japanese names, countries, years and site filters', async () => {
   const { indexSite, searchSites } = await import('../app/utils/heritageSearch.ts')
+  const names = heritageNamesSchema.parse(JSON.parse(readFileSync(new URL('../public/data/heritage-site-names-ja.json', import.meta.url), 'utf8')))
   const raw = readFileSync(new URL('../public/data/world-heritage-sites.json', import.meta.url), 'utf8')
-  const sites = heritageSiteDataSchema.parse(JSON.parse(raw)).sites.map(indexSite)
+  const sites = heritageSiteDataSchema.parse(JSON.parse(raw)).sites.map(site => indexSite(site, names))
+  assert.ok(sites.every(site => site.name_ja))
   const japan = sites.filter(site => site.iso_codes.includes('jp'))
   assert.ok(japan.length && japan.every(site => site.name_ja))
   assert.deepEqual(searchSites(sites, '日本', 'natural', false, false), japan.filter(site => site.category === 'natural'))

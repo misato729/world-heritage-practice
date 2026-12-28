@@ -4,6 +4,7 @@ import {
   HERITAGE_CATEGORIES, HERITAGE_CATEGORY_LABELS, heritageSiteDataSchema,
   type HeritageCategory, type HeritageSite, type HeritageSiteData,
 } from '../../shared/schemas/heritage-site'
+import type { HeritageNames } from '../../shared/schemas/heritage-names'
 
 useSeoMeta({ title: `世界遺産マップ｜${SITE.name}`, description: '世界遺産の位置を地図で確認できます。' })
 
@@ -13,6 +14,7 @@ const DANGER_COLOR = '#dc2626'
 const apiKey = useRuntimeConfig().public.googleMapsApiKey as string
 const mapElement = ref<HTMLElement | null>(null)
 const data = shallowRef<HeritageSiteData | null>(null)
+const names = shallowRef<HeritageNames>({})
 // loading → ready, or one of the notices below.
 const state = ref<'loading' | 'ready' | 'no-data' | 'no-key' | 'map-error'>('loading')
 
@@ -28,14 +30,22 @@ const danger = ref(false)
 const cross = ref(false)
 const PAGE_SIZE = 25
 const limit = ref(PAGE_SIZE)
-const indexed = computed(() => (data.value?.sites ?? []).map(indexSite))
-const results = computed(() => searchSites(indexed.value, query.value, category.value, danger.value, cross.value))
+const indexed = computed(() => (data.value?.sites ?? []).map(site => indexSite(site, names.value)))
+// A link from an explanation (/map?site=<id>) shows that site alone until the reader searches or resets.
+const route = useRoute()
+const selectedId = ref<number | null>(null)
+const selected = computed(() => indexed.value.find(site => site.id === selectedId.value))
+const results = computed(() => selected.value
+  ? [selected.value]
+  : searchSites(indexed.value, query.value, category.value, danger.value, cross.value))
+watch([query, category, danger, cross], () => { selectedId.value = null })
 const nextCount = computed(() => Math.min(PAGE_SIZE, results.value.length - limit.value))
 let focusSite: ((site: HeritageSite) => void) | undefined
 let resetView: (() => void) | undefined
 function clearSearch() {
   query.value = category.value = ''
   danger.value = cross.value = false
+  selectedId.value = null
   resetView?.()
 }
 watch(results, () => { limit.value = PAGE_SIZE })
@@ -88,8 +98,15 @@ onBeforeUnmount(() => {
 })
 
 onMounted(async () => {
+  // The page is prerendered, so the query is known only in the browser.
+  watch(() => route.query.site, (site) => { selectedId.value = Number(site) || null }, { immediate: true })
   try {
-    data.value = heritageSiteDataSchema.parse(await $fetch('/data/world-heritage-sites.json', { baseURL: '/' }))
+    const [sites, japanese] = await Promise.all([
+      $fetch('/data/world-heritage-sites.json', { baseURL: '/' }),
+      loadHeritageNames().catch(() => ({})),
+    ])
+    names.value = japanese
+    data.value = heritageSiteDataSchema.parse(sites)
   } catch {
     state.value = 'no-data'
     return
@@ -149,6 +166,7 @@ onMounted(async () => {
       if (matches.length === 1 && matches[0]) {
         map.setCenter({ lat: matches[0].lat, lng: matches[0].lng })
         map.setZoom(8)
+        if (selected.value) show(matches[0])
       } else if (matches.length > 1 && matches.length < 100) {
         const bounds = new maps.LatLngBounds()
         for (const site of matches) bounds.extend({ lat: site.lat, lng: site.lng })
@@ -175,7 +193,7 @@ onMounted(async () => {
     </section>
     <template v-else>
       <div v-if="data" class="filters">
-        <input v-model="query" type="search" aria-label="遺産名・国名・登録年" placeholder="国内の遺産名・英名・国名・登録年">
+        <input v-model="query" type="search" aria-label="遺産名・国名・登録年" placeholder="遺産名・英名・国名・登録年">
         <select v-model="category" aria-label="遺産の区分">
           <option value="">すべての区分</option>
           <option v-for="item in counts" :key="item.category" :value="item.category">{{ item.label }}</option>
@@ -185,6 +203,10 @@ onMounted(async () => {
         <button type="button" @click="clearSearch">リセット</button>
         <strong role="status">{{ results.length }} / {{ data.sites.length }}件</strong>
       </div>
+      <p v-if="selected" class="map-selected" role="status">
+        <span>「{{ selected.name_ja || selected.name_en }}」を表示しています。</span>
+        <button type="button" @click="clearSearch">すべての遺産を表示</button>
+      </p>
       <ul v-if="data" class="map-legend" aria-label="凡例">
         <li v-for="item in counts" :key="item.category"><span class="legend-dot" :style="{ background: item.color }" />{{ item.label }} {{ item.count }}件</li>
         <li><span class="legend-dot legend-danger" />赤い縁は危機遺産 {{ dangerCount }}件</li>
@@ -227,10 +249,11 @@ onMounted(async () => {
 .filters, article div { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .filters { margin-bottom:16px; }
 .filters input[type=search] { flex:1 1 285px; min-width:0; }
-.filters input[type=search], .filters select, .map-page > button, .filters button, article button {
+.map-selected { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:0 0 16px; font-weight:700; overflow-wrap:anywhere; }
+.filters input[type=search], .filters select, .map-page > button, .filters button, .map-selected button, article button {
   font:inherit; color:inherit; padding:9px 12px; border:1px solid var(--line); border-radius:8px; background:var(--surface);
 }
-.filters label, .filters button, article button, .map-page > button { cursor:pointer; }
+.filters label, .filters button, .map-selected button, article button, .map-page > button { cursor:pointer; }
 .matches { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:12px; margin:18px 0; }
 article { display:flex; flex-direction:column; gap:6px; padding:16px; border:1px solid var(--line); border-radius:10px; background:var(--surface); overflow-wrap:anywhere; font-size:14px; }
 article strong { font-size:16px; }

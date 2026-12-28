@@ -577,6 +577,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleFavoriteModalK
             <QuestionContentBlocks :blocks="answerResult.explanation_blocks" />
           </div>
 
+          <HeritageMapLinks
+            :question="question"
+            :correct-choice="answerResult.correct_choice"
+            :explanation="answerResult.explanation_blocks"
+          />
+
           <div v-if="answerResult.source_text" class="result-section source-section">
             <h2>根拠資料</h2>
             <ul>
