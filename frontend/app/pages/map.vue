@@ -26,9 +26,11 @@ const query = ref('')
 const category = ref('')
 const danger = ref(false)
 const cross = ref(false)
-const limit = ref(12)
+const PAGE_SIZE = 25
+const limit = ref(PAGE_SIZE)
 const indexed = computed(() => (data.value?.sites ?? []).map(indexSite))
 const results = computed(() => searchSites(indexed.value, query.value, category.value, danger.value, cross.value))
+const nextCount = computed(() => Math.min(PAGE_SIZE, results.value.length - limit.value))
 let focusSite: ((site: HeritageSite) => void) | undefined
 let resetView: (() => void) | undefined
 function clearSearch() {
@@ -36,7 +38,7 @@ function clearSearch() {
   danger.value = cross.value = false
   resetView?.()
 }
-watch(results, () => { limit.value = 12 })
+watch(results, () => { limit.value = PAGE_SIZE })
 
 function loadGoogleMaps(key: string): Promise<any> {
   const w = window as any
@@ -212,7 +214,7 @@ onMounted(async () => {
           </div>
         </article>
       </section>
-      <button v-if="limit < results.length" type="button" @click="limit += 12">さらに表示（残り{{ results.length - limit }}件）</button>
+      <button v-if="nextCount > 0" type="button" @click="limit += nextCount">さらに{{ nextCount }}件表示</button>
     </template>
 
     <p v-if="data" class="map-source">
