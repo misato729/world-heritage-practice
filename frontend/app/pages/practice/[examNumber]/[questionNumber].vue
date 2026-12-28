@@ -2,6 +2,7 @@
 import type { Block as ContentBlock } from '../../../../shared/schemas/content.ts'
 import { revealImageAttributions, type ImageAttribution } from '../../../../shared/imageAttribution.ts'
 import { filterReviewPositions } from '~/utils/reviewPositions'
+import type { PracticeSummary } from '~/utils/practiceTally'
 const { grade, EXAM_CATALOG, QUESTIONS_PER_EXAM, FREE_EXAM_MAX } = useGrade()
 const lastAnsweredGrade = useCookie<string | null>('heritage-last-answered-grade', { sameSite: 'lax', maxAge: 31536000 })
 import {
@@ -67,6 +68,7 @@ const updatingFavorite = ref(false)
 const incorrectReview = useIncorrectReview()
 const incorrectPractice = useIncorrectPractice()
 const isIncorrectReview = incorrectPractice.enabled
+const practiceTally = usePracticeTally(grade)
 
 const allExamNumbers = EXAM_CATALOG.map(exam => exam.exam_number)
 const allQuestionNumbers = Object.freeze(Array.from({ length: QUESTIONS_PER_EXAM }, (_, index) => index + 1))
@@ -188,6 +190,7 @@ const answerError = ref('')
 const submitting = ref(false)
 const loadingNext = ref(false)
 const completed = ref(false)
+const practiceSummary = ref<PracticeSummary | null>(null)
 const favoriteModalOpen = ref(false)
 const favoriteModalCloseButton = ref<HTMLButtonElement | null>(null)
 const restoredHistoryId = ref<number | null>(null)
@@ -248,18 +251,6 @@ const practiceProgress = computed(() => (
     ? `${isRandomPractice.value ? 'ランダム ' : ''}${currentPracticeIndex.value + 1} / ${practiceSequence.value.length}`
     : ''
 ))
-const completionHeading = computed(() => (
-  hasConditionSelection.value
-    ? '選択した問題をすべて解き終えました'
-    : '公開中の問題はここまでです'
-))
-const completionMessage = computed(() => {
-  if (hasConditionSelection.value) {
-    return `${selectedPracticeExamNumbers.value.length}模試、全${practiceSequence.value.length}問の演習が完了しました。`
-  }
-  return `模擬試験 ${examNumber.value} の公開問題をすべて解き終えました。`
-})
-
 watch(
   () => [
     examNumber.value,
@@ -322,6 +313,12 @@ const submitAnswer = async () => {
     lastAnsweredGrade.value = grade
     incorrectReview.invalidate()
     answerResult.value = response.data
+    if (!isIncorrectReview.value) {
+      practiceTally.record(
+        { examNumber: question.value.exam_number, questionNumber: question.value.question_number },
+        { correct: response.data.is_correct, category: question.value.major_category_code },
+      )
+    }
   }
   catch (error: any) {
     if (!isCurrent()) return
@@ -390,6 +387,7 @@ const goToNextQuestion = async () => {
   if (!question.value || loadingNext.value) return
 
   if (!nextPracticePosition.value) {
+    if (!isIncorrectReview.value) practiceSummary.value = practiceTally.finish(practiceSequence.value)
     completed.value = true
     return
   }
@@ -595,13 +593,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleFavoriteModalK
           </div>
 
           <IncorrectReviewCompletion v-if="completed && isIncorrectReview" />
-          <div v-else-if="completed" class="completed-message">
-            <strong>{{ completionHeading }}</strong>
-            <p>{{ completionMessage }}</p>
-            <GradeLink class="secondary-link" to="/">トップへ戻る</GradeLink>
-          </div>
+          <PracticeCompletion
+            v-else-if="completed && practiceSummary"
+            :summary="practiceSummary"
+            :exam-number="hasConditionSelection ? null : examNumber"
+          />
           <button v-else class="primary-link next-button" type="button" :disabled="loadingNext" @click="goToNextQuestion">
-            {{ loadingNext ? '読み込み中です' : isIncorrectReview ? (nextPracticePosition ? '次の復習問題' : '復習結果を確認') : '次の問題' }}
+            {{ loadingNext ? '読み込み中です' : isIncorrectReview ? (nextPracticePosition ? '次の復習問題' : '復習結果を確認') : nextPracticePosition ? '次の問題' : '結果を見る' }}
             <UIcon name="i-lucide-arrow-right" />
           </button>
         </section>
@@ -703,8 +701,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleFavoriteModalK
 .source-section ul { display: grid; gap: 8px; margin: 0; padding-left: 1.2em; color: #506168; line-height: 1.7; }
 .source-section a { color: var(--teal-dark); font-weight: 700; text-underline-offset: 3px; }
 .next-button { margin-top: 24px; }
-.completed-message { margin-top: 24px; padding: 18px; border: 1px solid var(--line); background: #fff; }
-.completed-message p { color: var(--muted); }
 .state-panel { min-height: 360px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; text-align: center; }
 .state-panel :deep(svg) { width: 34px; height: 34px; color: var(--teal); }
 .state-panel p { margin: 0; color: var(--muted); }
