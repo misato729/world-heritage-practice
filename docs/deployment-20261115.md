@@ -1,5 +1,6 @@
 # 本番配信と月額プラン設定（2026-11-15）
 
+> 公開URLの記載は2026年11月18日の正規ドメインへ更新した。配信ID・検査結果は記録当時のもの。
 ## 依頼・受入条件
 
 Netlify（静的画面）・Fly.io（Nitro API）・Neon（PostgreSQL 16）へ世界遺産ラボ専用の構成を配信する。ユーザーは接続済みの「misatoの地歴ラボ」Stripe本番アカウントと、月額500円（税込）・全級共通プランの申込み受付開始を明示した。
@@ -18,7 +19,7 @@ Netlify（静的画面）・Fly.io（Nitro API）・Neon（PostgreSQL 16）へ�
 
 ## 配信結果
 
-- 公開UI：<https://world-heritage-practice.netlify.app>
+- 公開UI：<https://world-heritage.misato-lab.com>
 - API：<https://world-heritage-practice.fly.dev>。Fly appは`world-heritage-practice`、Singapore、shared 1 CPU / 512 MB、1台。HTTPS・自動起動/停止を使用する。
 - Netlify site：`5ce0a431-2976-4636-a6ed-39052dfd21b4`。本番deploy：`6af8a4cec1fed4b0a8cb6cf9`。Git連携を追加せず、確認済みの静的成果物を手動配信した。世界遺産ラボのsiteだけ一般公開に変更した。
 - Neon project：`shiny-pine-67698341`、PostgreSQL 16、Singapore。DBは`world_heritage_production`。既存ラボのDB・会員・鍵・配信先を流用していない。

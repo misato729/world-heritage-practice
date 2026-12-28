@@ -1,10 +1,11 @@
 # 新規本番環境・月額販売の独立レビュー（最終）
 
+> 公開URLの記載は2026年11月18日の正規ドメインへ更新した。配信ID・検査結果は記録当時のもの。
 確認日：2026年11月15日。担当：`production_readiness_review`。対象はNetlify静的フロント、Fly.io Nitro API、Neon PostgreSQL 16、既存Stripe本番アカウント内に追加する世界遺産ラボ専用月額プラン。
 
 **最終判定：PASS（新規本番配信・月額申込受付、実課金なしの確認範囲）。未解決の必須指摘は0件。** D1〜D6の修正と、公開後に判明したD7の専用3リンクによる対応を、最終ソース・安全な実行記録・保存画像で照合した。
 
-対象は[公開UI](https://world-heritage-practice.netlify.app)、Netlify deploy `6af8a4cec1fed4b0a8cb6cf9`、Fly image `registry.fly.io/world-heritage-practice:deployment-01M7DP1YNC84CTWSDMBW3CHV92`。最終配信対象250ファイルのmanifest SHA-256は`91a92aaf1f93d898ad699fb888eb347ca585046792ed4297f08cda2665bf6d40`。この担当の再計算でも現在の250ファイルに不一致0件で、release記録・LIVE画面確認記録も同じmanifestを指した。
+対象は[公開UI](https://world-heritage.misato-lab.com)、Netlify deploy `6af8a4cec1fed4b0a8cb6cf9`、Fly image `registry.fly.io/world-heritage-practice:deployment-01M7DP1YNC84CTWSDMBW3CHV92`。最終配信対象250ファイルのmanifest SHA-256は`91a92aaf1f93d898ad699fb888eb347ca585046792ed4297f08cda2665bf6d40`。この担当の再計算でも現在の250ファイルに不一致0件で、release記録・LIVE画面確認記録も同じmanifestを指した。
 
 公開された準1級・2級の模試1〜10、計1200問/4800肢、各級1〜3無料・4以降有料、税込500円/月の全級共通申込、同一Originの会員操作、無料会員/匿名の有料境界、未払い/失効Sessionの非付与、専用同意と後片付けを確認した。検査や本番操作をこの担当が再実行したという意味ではなく、配信担当が保存した安全な結果と対象版・実画面を独立照合した判定である。
 
@@ -112,7 +113,7 @@ Flyは`sin`・production段階・3000番・HTTPS・healthを明示し、`BETTER_
 
 配信担当からの安全な設定要約（この担当がアカウントへ接続して再取得した値ではない）：
 
-- UI：`https://world-heritage-practice.netlify.app`、API：`https://world-heritage-practice.fly.dev`、Netlify site：`5ce0a431-2976-4636-a6ed-39052dfd21b4`。
+- UI：`https://world-heritage.misato-lab.com`、API：`https://world-heritage-practice.fly.dev`、Netlify site：`5ce0a431-2976-4636-a6ed-39052dfd21b4`。
 - 新規Neon project：`shiny-pine-67698341`、PostgreSQL 16、Singapore。Flyも`sin`。既存ラボのDBは使用しない。
 - 新規専用Product：`prod_world_heritage_lab_monthly`。Price：`price_1UbkYn4aKzZO4ferAPsPNTFJ`、active/live・JPY500・inclusive・month/1。
 - 専用Portal：`bpc_1Ubkft4aKzZO4ferMaCS7J9k`、期間末解約・プラン変更なし・本サービスの規約/privacy。既存他ラボ設定は変更していないとの報告。

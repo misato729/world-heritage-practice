@@ -1,5 +1,6 @@
 # 再設定メールと障害通知の本番設定（2026-11-15）
 
+> 公開URLの記載は2026年11月18日の正規ドメインへ更新した。配信ID・検査結果は記録当時のもの。
 ## 依頼・受入条件
 
 ユーザーの「パスワード再設定メールと障害通知も、他のラボと同じように設定してください」に基づき、世界遺産ラボ専用のGoogle Apps Script再設定メールとSentry通知を設定する。既存ラボの設定・鍵・契約・利用者は変更・流用しない。Git配信は含めない。
@@ -24,7 +25,7 @@
 
 | 対象 | 設定 |
 | --- | --- |
-| 再設定メール | 専用GAS「世界遺産ラボ 再設定メール」。送信者は上記Googleアカウント、固定originは`https://world-heritage-practice.netlify.app`、サービス名は「世界遺産ラボ」 |
+| 再設定メール | 専用GAS「世界遺産ラボ 再設定メール」。送信者は上記Googleアカウント、固定originは`https://world-heritage.misato-lab.com`、サービス名は「世界遺産ラボ」 |
 | GAS権限・配信 | 同梱`Code.gs`とmanifestを配置し、メール送信のみの権限、例外の自動記録なし。version 1を本人権限・全員アクセスで配信し、署名付きPOSTだけを受け付ける |
 | GAS管理先 | [専用project](https://script.google.com/home/projects/13QHovq0NzdTCtLU0pwdaLWOsS6WjtbMc59Jbo2MVBhCBn1MccZumdcbC/edit)。独立した署名鍵をGoogleのscript propertiesとFlyの秘密領域だけへ保存 |
 | 障害通知 | 既存組織内の専用project `world-heritage-practice`（`4512431773188096`）。公式Node SDKによる固定情報のみの送信 |
@@ -37,7 +38,7 @@
 
 - APIは既確認のFly image `deployment-01M7DP1YNC84CTWSDMBW3CHV92`のまま、6設定だけを反映した。
 - 公開プライバシーポリシーへGoogleの配送情報とSentryへ送る固定情報を追記した。既存の文書テストに残っていたテンプレート草案の期待値も公開済みのサービスに合わせた。
-- Netlifyの公開deployは`6af8bae57f83e8a6fd3c50f3`、`ready`。本番URLは[世界遺産ラボ](https://world-heritage-practice.netlify.app)。
+- Netlifyの公開deployは`6af8bae57f83e8a6fd3c50f3`、`ready`。本番URLは[世界遺産ラボ](https://world-heritage.misato-lab.com)。
 - 前回の封印した250ファイルから、privacyページと上記文書テストだけを更新した独立コピーを使用した。配信対象manifestのSHA-256は`718bbed04572a151ebc64624f7d238ea85716183dd3386372042069c5a18bbea`。並行作業の有料案内・2級模試11〜20の変更は含めず、その作業中ファイルも変更していない。
 - Gitのコミット・pushは行っていない。秘密値、メール本文、再設定token、認証情報は記録へ転記していない。
 

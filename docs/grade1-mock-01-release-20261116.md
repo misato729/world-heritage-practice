@@ -1,5 +1,6 @@
 # 1級模試1のGit配信・本番反映（2026年11月16日）
 
+> 公開URLの記載は2026年11月18日の正規ドメインへ更新した。配信ID・検査結果は記録当時のもの。
 ユーザーの「利用枠残り2%になったら一旦コミット・push・本番反映してください」に基づく。残量2%を実測したため、[開発確認済みの模試1](grade1-mock-01-integration-20261116.md)の90問・360肢と、画像・下線・空欄・共通リードの開閉表示を対象に反映する。模試2〜10は内容確認と改稿が未完了のため公開対象に含めず、途中原稿と確認記録をローカル専用領域へ保存した。
 
 ## 対象と確認済み範囲
@@ -23,7 +24,7 @@
 - `main`へ[e88eb72](https://github.com/misato729/world-heritage-practice/commit/e88eb72659002ce76817d16a32e2a9353ca79d47)をコミット・pushした。表示機能・許諾画像・関連記録25ファイルに限定し、私的原稿や別作業の差分は含めていない。[必須CI](https://github.com/misato729/world-heritage-practice/actions/runs/43865089445)は4件すべて成功。送信前の資料保護と162件のworkflow検査も成功した。
 - 配信元324ファイルをこのcommitと全件照合し、静的成果物127ファイルを確認した。公開出力への有料問題文の一致は1020候補中0件。
 - Flyの既存1台へ `registry.fly.io/world-heritage-practice:grade1-m01-e88eb7265900` を反映した。既存の設定・秘密値を変更せず、更新後も実行時の販売・再設定メール・通知は有効、署名proxyも維持した。
-- Netlifyは `6afaf67c5d88d6d8e5ffcde6`、`ready`・`production`。公開先は[世界遺産ラボ](https://world-heritage-practice.netlify.app/?grade=1)。公式CLIで既存の署名proxy設定を処理し、Git連携や自動公開設定を変更していない。
+- Netlifyは `6afaf67c5d88d6d8e5ffcde6`、`ready`・`production`。公開先は[世界遺産ラボ](https://world-heritage.misato-lab.com/?grade=1)。公式CLIで既存の署名proxy設定を処理し、Git連携や自動公開設定を変更していない。
 - 本番に1級模試1の90問・360肢だけを追加し、全級合計1890問・7560肢となった。旧1800問と全選択肢のID・内容・時刻、関連13モデルは同一トランザクション内で保持した。再接続後の再実行は追加0問・0肢の `unchanged`。一時登録入力は本体と外側処理の両方で削除を確認した。
 
 ## 今回の追加検証
