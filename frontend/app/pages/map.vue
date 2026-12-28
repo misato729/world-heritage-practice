@@ -6,7 +6,10 @@ import {
 } from '../../shared/schemas/heritage-site'
 import type { HeritageNames } from '../../shared/schemas/heritage-names'
 
-useSeoMeta({ title: `世界遺産マップ｜${SITE.name}`, description: '世界遺産の位置を地図で確認できます。' })
+const total = mapSummary.total.toLocaleString('ja-JP')
+const title = `世界遺産マップ｜世界の${total}件を国名・登録年で検索｜${SITE.name}`
+const description = `世界遺産${total}件を地図と一覧で紹介。日本語名・英名・国名・登録年で検索し、文化遺産・自然遺産・複合遺産や危機遺産に絞って位置を確認できます。`
+useHeritageSeo('/map', '世界遺産マップ', title, description)
 
 const CATEGORY_COLORS: Record<HeritageCategory, string> = { cultural: '#b45309', natural: '#15803d', mixed: '#6d28d9' }
 const DANGER_COLOR = '#dc2626'
@@ -185,7 +188,8 @@ onMounted(async () => {
   <div class="page-wrap map-page">
     <header class="page-intro">
       <h1>世界遺産マップ</h1>
-      <p>世界遺産の位置を地図で確認できます。印を押すと、名称・保有国・区分・登録年を表示します。</p>
+      <p>世界遺産{{ total }}件を日本語名・英名・国名・登録年で検索できます。地図の印を押すと、保有国や登録年が分かります。</p>
+      <p><GradeLink class="japan-link" to="/heritage-japan">日本の世界遺産{{ mapSummary.japan.length }}件を登録年順に見る →</GradeLink></p>
     </header>
 
     <section v-if="state === 'no-data'" class="content-panel" role="status">
@@ -239,6 +243,12 @@ onMounted(async () => {
       <button v-if="nextCount > 0" type="button" @click="limit += nextCount">さらに{{ nextCount }}件表示</button>
     </template>
 
+    <section class="content-panel map-tips">
+      <h2>世界遺産を地図で探すには</h2>
+      <p>「日本 1993」のように国名と登録年の間に空白を入れると、姫路城や屋久島など、その年に登録された遺産をまとめて探せます。文化遺産と自然遺産の分布を比べるには、区分を切り替えてください。</p>
+      <p>「危機遺産」を選ぶと、危機遺産リストに記載された遺産だけを表示します。複数の場所からなる遺産は、地図上の代表点と見たい場所が異なる場合があります。</p>
+      <GuideNav />
+    </section>
     <p v-if="data" class="map-source">
       出典：{{ data.source.publisher }}「<a :href="data.source.url" target="_blank" rel="noopener noreferrer">{{ data.source.title }}</a>」（<a :href="data.source.license_url" target="_blank" rel="noopener noreferrer">{{ data.source.license }}</a>、{{ data.source.retrieved_on }}取得）の名称・保有国・区分・登録年・位置を抜粋・加工して作成。加工後の一覧データも同じライセンスで提供します。本サービスはUNESCOの承認・推薦を受けたものではありません。位置は代表点で、資産の範囲を示すものではありません。
     </p>
@@ -246,6 +256,8 @@ onMounted(async () => {
 </template>
 
 <style scoped>
+.japan-link { color: var(--teal-dark); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.map-tips { margin-top: 24px; }
 .filters, article div { display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
 .filters { margin-bottom:16px; }
 .filters input[type=search] { flex:1 1 285px; min-width:0; }

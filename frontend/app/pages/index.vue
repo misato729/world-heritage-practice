@@ -205,6 +205,7 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
           <GradeLink class="secondary-link" to="/exam-overview">試験概要を見る</GradeLink>
         </div>
         <GuideNav />
+        <p class="heritage-nav"><GradeLink to="/map">世界遺産マップ</GradeLink><GradeLink to="/heritage-japan">日本の世界遺産一覧</GradeLink></p>
       </div>
     </section>
 
@@ -422,6 +423,8 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
 </template>
 
 <style scoped>
+.heritage-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.heritage-nav a { color: var(--teal-dark); text-decoration: underline; text-underline-offset: 4px; }
 .heritage-eyebrow { margin: 0 0 14px; color: var(--teal-dark); font-size: 13px; font-weight: 800; letter-spacing: .08em; }
 .preparation-notice { display: flex; align-items: flex-start; gap: 14px; margin: 0 clamp(18px, 6vw, 86px) 34px; padding: 22px; border: 1px solid var(--line); border-radius: 8px; background: var(--theme-soft); }
 .preparation-notice > :deep(svg) { flex-shrink: 0; width: 24px; height: 24px; color: var(--teal-dark); }

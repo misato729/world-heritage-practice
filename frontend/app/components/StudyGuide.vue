@@ -41,6 +41,7 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogU
         <p>{{ guide.intro }}</p>
         <ol><li v-for="step in guide.steps" :key="step">{{ step }}</li></ol>
         <div class="actions">
+          <a :href="`/heritage-japan?grade=${code}`">日本の世界遺産を登録年順に見る</a>
           <a :href="`/exam-overview?grade=${code}`">試験概要を確認する</a>
         </div>
       </section>
