@@ -9,6 +9,7 @@ const menuItems = computed(() => [
   { label: 'ホーム', to: '/', icon: 'i-lucide-house' },
   { label: '試験概要', to: '/exam-overview', icon: 'i-lucide-book-open' },
   { label: '問題演習', to: '/#practice-launcher', icon: 'i-lucide-pencil-line' },
+  { label: '世界遺産マップ', to: '/map', icon: 'i-lucide-map' },
   ...(PAYMENTS_ENABLED ? [{ label: 'プレミアム会員', to: '/premium', icon: 'i-lucide-badge-check' }] : []),
   ...(isLoggedIn.value
     ? [
@@ -61,6 +62,10 @@ const handleLogout = async () => {
 
       <div class="header-actions">
         <label class="grade-picker"><span class="grade-picker-label">学習する級 </span><select aria-label="学習する級" :value="grade" @change="changeGrade"><option v-for="g in grades" :key="g.code" :value="g.code">{{ g.label }}</option></select></label>
+        <GradeLink class="map-link" to="/map" title="世界遺産マップ" aria-label="地図（世界遺産マップ）">
+          <UIcon name="i-lucide-map" aria-hidden="true" />
+          <span>地図</span>
+        </GradeLink>
         <GradeLink v-if="!isLoggedIn" class="login-link" to="/login">ログイン</GradeLink>
         <GradeLink v-else class="account-link" to="/account" title="マイページ">
           <UIcon name="i-lucide-circle-user-round" />
@@ -142,6 +147,22 @@ const handleLogout = async () => {
 .brand-tagline span { display: inline-block; white-space: nowrap; }
 .header-actions { flex: 0 0 auto; gap: 18px; }
 .login-link, .account-link { color: var(--ink); font-weight: 800; text-decoration: none; }
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--teal-dark);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--teal-dark);
+  font-weight: 800;
+  text-decoration: none;
+}
+.map-link :deep(.iconify) { font-size: 20px; }
+.map-link:hover, .map-link[aria-current="page"] { background: var(--teal-dark); color: white; }
 .account-link { gap: 7px; }
 .account-link :deep(svg) { width: 22px; height: 22px; }
 .menu-button, .drawer-head button { display: grid; place-items: center; border: 0; cursor: pointer; }
@@ -188,16 +209,31 @@ nav a.mobile-login-link { display: none; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 .slide-enter-from, .slide-leave-to { transform: translateX(100%); }
 
+@media (max-width: 920px) {
+  .brand-tagline, .grade-picker-label { display: none; }
+}
 @media (max-width: 760px) {
+  .map-link { flex-direction: column; gap: 1px; width: 44px; padding: 0; font-size: 12px; line-height: 1.15; }
   .header-inner { padding: 0 12px; gap: 10px; }
   .brand { flex: 0 0 auto; }
   .brand :deep(.site-logo) { flex-shrink: 0; white-space: nowrap; }
-  .brand-tagline, .grade-picker-label, .account-label, .login-link { display: none; }
+  .account-label, .login-link { display: none; }
   .grade-picker select { min-width: 82px; width: 82px; padding: 8px 6px; }
   nav a.mobile-login-link { display: grid; }
   .header-actions { gap: 10px; }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  .header-inner { padding: 0 8px; }
+  .brand :deep(.site-logo) { gap: 5px; font-size: 16px; }
+  .brand :deep(.logo-mark) { width: 32px; height: 32px; }
+  .grade-picker select { min-width: 72px; width: 72px; padding: 6px 3px; font-size: 15px; }
+  .menu-button { width: 44px; }
+  .account-link { font-size: 22px; }
   .header-inner, .header-actions { gap: 6px; }
+}
+@media (max-width: 365px) {
+  .brand :deep(.logo-mark) { display: none; }
+  .header-inner, .header-actions { gap: 4px; }
+  .header-inner { padding: 0 5px; }
 }
 </style>

@@ -29,6 +29,7 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/map': { prerender: true },
     '/grade2': { prerender: true },
     '/pre1': { prerender: true },
     '/grade1': { prerender: true },
@@ -49,6 +50,8 @@ export default defineNuxtConfig({
     apiBaseInternal: '',
     public: {
       apiBase: process.env.NUXT_PUBLIC_API_BASE || '',
+      // Browser key for the heritage map; restrict it by HTTP referrer in Google Cloud.
+      googleMapsApiKey: process.env.NUXT_PUBLIC_GOOGLE_MAPS_API_KEY || '',
     },
   },
 })

@@ -18,7 +18,7 @@ test('learning and account routes keep their rendering and indexing rules', () =
     assert.equal(routes[path]?.ssr, false, path)
     assert.equal(routes[path]?.headers?.['X-Robots-Tag'], 'noindex, nofollow', path)
   }
-  for (const path of ['/', '/exam-overview', '/terms', '/privacy-policy']) {
+  for (const path of ['/', '/exam-overview', '/map', '/terms', '/privacy-policy']) {
     assert.notEqual(routes[path]?.ssr, false, path)
   }
   for (const path of ['/login', '/signup']) {

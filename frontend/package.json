@@ -23,6 +23,7 @@
     "test:e2e": "node scripts/run-e2e.mjs",
     "schema:generate": "node --experimental-strip-types ../scripts/generate-config-schema.mjs",
     "schema:check": "node --experimental-strip-types ../scripts/generate-config-schema.mjs --check",
+    "heritage:import": "node --experimental-strip-types scripts/import-heritage-sites.mjs",
     "db:generate": "prisma generate",
     "db:validate": "prisma validate",
     "db:migrate:dev": "prisma migrate dev",

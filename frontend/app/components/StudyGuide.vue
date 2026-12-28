@@ -21,6 +21,9 @@ useSeoMeta({ title, description, ogTitle: title, ogDescription: description, ogU
   <div class="study-guide">
     <header>
       <a :href="`/?grade=${code}`" :aria-label="SITE.name + ' ホーム'"><SiteLogo /></a>
+      <a class="map-link" :href="`/map?grade=${code}`" aria-label="地図（世界遺産マップ）" title="世界遺産マップ">
+        <UIcon name="i-lucide-map" aria-hidden="true" />地図
+      </a>
       <GuideNav :current="code" />
     </header>
     <main>
@@ -59,6 +62,8 @@ header, main { width: min(820px, 92%); margin: auto; }
 header, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 header { justify-content: space-between; padding: 18px 0; }
 header > a { white-space: nowrap; }
+.map-link { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 1px solid var(--teal-dark); border-radius: 8px; background: white; color: var(--teal-dark); font-weight: 800; }
+.map-link:hover { background: var(--teal-dark); color: white; }
 main { padding-bottom: 32px; }
 section { background: white; padding: clamp(20px, 5vw, 42px); border-radius: 12px; margin-bottom: 16px; }
 section:first-child { border-top: 5px solid var(--teal); }
