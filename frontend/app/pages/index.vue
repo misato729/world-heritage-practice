@@ -30,7 +30,10 @@ const freeCount = Math.min(FREE_EXAM_MAX, AVAILABLE_EXAM_MAX)
 const canStart = freeCount > 0 && !SITE.notice
 const title = `${SITE.exam_name}の模擬試験・分野別問題｜${SITE.name}`
 const description = `${SITE.description}模試や分野を選び、1問ごとに解説を確認できます。` + (canStart ? '無料模試は登録不要です。' : '')
-useHead({ link: [{ rel: 'canonical', href: publicOrigin + '/' }] })
+useHead({
+  link: [{ rel: 'canonical', href: publicOrigin + '/' }],
+  meta: [{ name: 'google-site-verification', content: 'PuZKCQ0h8Gw0O5giyW4vhHzefIXfNLjjmgfncUzgjh4' }],
+})
 
 useSeoMeta({
   title,
