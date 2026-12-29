@@ -1,6 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({ title: `開発者支援｜${SITE.name}`, description: '世界遺産ラボの継続開発をAmazonギフト券で応援する方法をご案内します。' })
-const recipient = SITE.contact_email
+// ギフト券の受取先は問い合わせ窓口とは別に管理する。
+const recipient = 'misato0729.official@gmail.com'
 const copyMessage = ref('')
 const copyRecipient = async () => {
   try { await navigator.clipboard.writeText(recipient); copyMessage.value = 'メールアドレスをコピーしました。' }

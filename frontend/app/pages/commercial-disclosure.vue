@@ -2,7 +2,6 @@
 const SELLER_NAME = '大野佳樹'
 const SELLER_REPRESENTATIVE = '大野佳樹'
 const SELLER_PHONE = '050-6870-0005'
-const SELLER_EMAIL = 'misato0729.official@gmail.com'
 
 useSeoMeta({
   title: `特定商取引法に基づく表記｜${SITE.name}`,
@@ -23,7 +22,7 @@ useSeoMeta({
         <div><dt>運営責任者</dt><dd>{{ SELLER_REPRESENTATIVE }}</dd></div>
         <div><dt>所在地</dt><dd>請求があった場合に遅滞なく開示します。</dd></div>
         <div><dt>電話番号</dt><dd>{{ SELLER_PHONE }}</dd></div>
-        <div><dt>問い合わせ先</dt><dd><a :href="`mailto:${SELLER_EMAIL}`">{{ SELLER_EMAIL }}</a></dd></div>
+        <div><dt>問い合わせ先</dt><dd><a :href="`mailto:${SITE.contact_email}`">{{ SITE.contact_email }}</a></dd></div>
         <div><dt>所在地の開示請求方法</dt><dd>上記の問い合わせ先へ、所在地の開示を希望する旨をメールでご連絡ください。購入前の請求にも、申込みの意思決定に先立って十分な時間的余裕をもって、電子メールで遅滞なく開示します。開示に費用はかかりません。</dd></div>
         <div><dt>販売価格</dt><dd>月額{{ PRICE_LABEL }}（税込）・毎月自動更新</dd></div>
         <div><dt>販売価格以外の負担</dt><dd>インターネット接続に必要な通信料は利用者の負担となります。</dd></div>
