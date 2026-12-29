@@ -1,0 +1,74 @@
+name: Daily question on X
+on:
+  workflow_dispatch: {} # Validate only, without X credentials
+  schedule:
+    - cron: '7 23 * * *' # 08:07 JST
+permissions:
+  contents: read
+concurrency:
+  group: daily-question-x
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.repository == 'misato729/world-heritage-practice' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.DAILY_X_ENABLED == 'true' && github.run_attempt == '1'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test scripts/daily-x.test.mjs
+      - name: Verify the public question without contacting X
+        run: node scripts/daily-x.mjs --check
+      - name: Reserve this JST date before attempting the post
+        if: github.event_name == 'schedule'
+        run: |
+          echo "POST_DATE=$(TZ=Asia/Tokyo date +%F)" >> "$GITHUB_ENV"
+          printf '%s\n' "$GITHUB_RUN_ID" > .daily-x-date
+      - uses: actions/cache/restore@v4
+        id: previous
+        if: github.event_name == 'schedule'
+        with:
+          path: .daily-x-date
+          key: daily-x-${{ env.POST_DATE }}
+          lookup-only: true
+      - uses: actions/cache/save@v4
+        if: github.event_name == 'schedule' && steps.previous.outputs.cache-hit != 'true'
+        with:
+          path: .daily-x-date
+          key: daily-x-${{ env.POST_DATE }}
+      # Cache save may only warn on a conflict. Verify ownership after restoring.
+      - name: Remove local marker
+        if: github.event_name == 'schedule' && steps.previous.outputs.cache-hit != 'true'
+        run: rm .daily-x-date
+      - uses: actions/cache/restore@v4
+        id: reserved
+        if: github.event_name == 'schedule' && steps.previous.outputs.cache-hit != 'true'
+        with:
+          path: .daily-x-date
+          key: daily-x-${{ env.POST_DATE }}
+          fail-on-cache-miss: true
+      - name: Require this run's reservation
+        id: owner
+        if: github.event_name == 'schedule' && steps.previous.outputs.cache-hit != 'true'
+        env:
+          EXACT_HIT: ${{ steps.reserved.outputs.cache-hit }}
+        run: |
+          test "$EXACT_HIT" = true
+          printf '%s\n' "$GITHUB_RUN_ID" | cmp - .daily-x-date
+          echo "confirmed=true" >> "$GITHUB_OUTPUT"
+      - run: node scripts/daily-x.mjs
+        if: github.event_name == 'schedule' && steps.owner.outputs.confirmed == 'true'
+        env:
+          DAILY_X_ENABLED: ${{ vars.DAILY_X_ENABLED }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          X_SECRET_WRITER: ${{ secrets.X_SECRET_WRITER }}
