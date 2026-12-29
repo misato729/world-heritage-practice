@@ -18,6 +18,12 @@ status = 200
 force = true
 signed = "NETLIFY_PROXY_SECRET"
 
+# Preserve bookmarks to retired individual pages by selecting the same map pin.
+[[redirects]]
+from = "/heritage/:id"
+to = "/map?site=:id"
+status = 301
+
 [[redirects]]
 from = "/*"
 to = "/200.html"

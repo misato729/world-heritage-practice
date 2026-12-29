@@ -2,9 +2,7 @@ import { heritageSummary } from './scripts/heritageSummary.ts'
 import { SITE, themeVariables } from './app/utils/examConfig.ts'
 import { e2eBuildConfiguration } from './scripts/e2e-build.mjs'
 
-const summary = heritageSummary()
 export default defineNuxtConfig({
-  nitro: { prerender: { routes: summary.japan.map(site => `/heritage/${site.id}`) } },
   ...e2eBuildConfiguration(),
   compatibilityDate: '2024-07-03',
   devtools: { enabled: false },
@@ -23,7 +21,7 @@ export default defineNuxtConfig({
   },
   // Nitro resolves shared modules after the intermediate SSR build. Keep their
   // paths absolute until that bundle step, independent of Nuxt's cache directory.
-  vite: { define: { __HERITAGE_SUMMARY__: JSON.stringify(summary) }, build: { rolldownOptions: { makeAbsoluteExternalsRelative: false } } },
+  vite: { define: { __HERITAGE_SUMMARY__: JSON.stringify(heritageSummary()) }, build: { rolldownOptions: { makeAbsoluteExternalsRelative: false } } },
   css: ['~/assets/css/main.css'],
   app: {
     head: {

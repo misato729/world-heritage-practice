@@ -4,7 +4,7 @@ const { japan, source } = mapSummary
 const cultural = japan.filter(site => site.category === 'cultural').length
 const natural = japan.filter(site => site.category === 'natural').length
 const title = `日本の世界遺産一覧｜全${japan.length}件の登録年・区分・地図｜${SITE.name}`
-const description = `日本の世界遺産${japan.length}件（文化遺産${cultural}件・自然遺産${natural}件）を登録年順に掲載。遺産名を選ぶと、登録理由や見どころ、世界遺産検定の学習ポイントを読めます。`
+const description = `日本の世界遺産${japan.length}件（文化遺産${cultural}件・自然遺産${natural}件）を登録年順に掲載。遺産名から地図を開き、位置と登録年を一緒に確認できます。`
 useHeritageSeo('/heritage-japan', '日本の世界遺産一覧', title, description)
 </script>
 
@@ -22,8 +22,7 @@ useHeritageSeo('/heritage-japan', '日本の世界遺産一覧', title, descript
         <tr v-for="site in japan" :key="site.id">
           <td>{{ site.year }}年</td>
           <th scope="row">
-            <GradeLink :to="`/heritage/${site.id}`">{{ site.name }}</GradeLink>
-            <GradeLink class="map-link" :to="`/map?site=${site.id}`" :aria-label="`${site.name}を地図で見る`">地図で見る</GradeLink>
+            <GradeLink :to="`/map?site=${site.id}`">{{ site.name }}</GradeLink>
             <small v-if="site.transboundary">複数国にまたがる遺産。地図の代表点は日本国外です。</small>
           </th>
           <td>{{ HERITAGE_CATEGORY_LABELS[site.category] }}</td>
@@ -48,7 +47,6 @@ th, td { text-align: left; padding: 14px; border-bottom: 1px solid var(--line); 
 td { white-space: nowrap; width: 1%; }
 thead { background: var(--aqua); }
 tbody th { overflow-wrap: anywhere; }
-.map-link { display: block; width: fit-content; padding-top: 6px; font-size: 13px; font-weight: 500; }
 small { display: block; margin-top: 4px; font-weight: 400; }
 .credit { font-size: 13px; line-height: 1.8; margin: 14px 0 26px; }
 @media (max-width: 600px) { th, td { padding: 12px 5px; font-size: 14px; } }

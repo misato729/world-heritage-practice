@@ -9,10 +9,10 @@ export function heritageSummary() {
   const names = heritageNamesSchema.parse(read('heritage-site-names-ja.json'))
   const japan = sites.filter(site => site.iso_codes.includes('jp'))
     .sort((a, b) => a.year - b.year || a.id - b.id)
-    .map(({ id, year, category, transboundary, name_en }) => {
+    .map(({ id, year, category, transboundary }) => {
       const name = names[id]?.[0]
       if (!name) throw new Error('Missing Japanese site name: ' + id)
-      return { id, name, year, category, transboundary, name_en }
+      return { id, name, year, category, transboundary }
     })
   return { total: sites.length, source, japan }
 }
