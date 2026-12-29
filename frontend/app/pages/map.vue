@@ -6,6 +6,7 @@ import {
 } from '../../shared/schemas/heritage-site'
 import type { HeritageNames } from '../../shared/schemas/heritage-names'
 
+const detailIds = new Set(mapSummary.japan.map(site => site.id))
 const total = mapSummary.total.toLocaleString('ja-JP')
 const title = `世界遺産マップ｜世界の${total}件を国名・登録年で検索｜${SITE.name}`
 const description = `世界遺産${total}件を地図と一覧で紹介。日本語名・英名・国名・登録年で検索し、文化遺産・自然遺産・複合遺産や危機遺産に絞って位置を確認できます。`
@@ -84,6 +85,11 @@ function infoContent(site: HeritageSite) {
   add('span', countries(site))
   add('span', `${HERITAGE_CATEGORY_LABELS[site.category]}・${site.year}年登録${site.transboundary ? '・国境を越える遺産' : ''}`)
   if (site.danger) add('span', '危機遺産リスト記載', 'heritage-info-danger')
+  if (detailIds.has(site.id)) {
+    const detail = add('a', '登録理由と見どころ') as HTMLAnchorElement
+    detail.href = `/heritage/${site.id}`
+    if (typeof route.query.grade === 'string') detail.search = new URLSearchParams({ grade: route.query.grade }).toString()
+  }
   const link = add('a', 'UNESCOの紹介ページ（英語）') as HTMLAnchorElement
   link.href = `https://whc.unesco.org/en/list/${site.id}`
   link.target = '_blank'
@@ -236,6 +242,7 @@ onMounted(async () => {
           <div>
             <button v-if="state === 'ready'" type="button" @click="focusSite?.(site)">地図で見る</button>
             <a :href="`https://www.google.com/maps/search/?api=1&query=${site.lat},${site.lng}`" target="_blank" rel="noopener noreferrer">Google Maps</a>
+            <GradeLink v-if="detailIds.has(site.id)" :to="`/heritage/${site.id}`">登録理由と見どころ</GradeLink>
             <a :href="`https://whc.unesco.org/en/list/${site.id}`" target="_blank" rel="noopener noreferrer">UNESCO</a>
           </div>
         </article>
