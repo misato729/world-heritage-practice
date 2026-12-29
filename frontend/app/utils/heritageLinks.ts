@@ -13,7 +13,7 @@ export function blockText(blocks: Block[]): string {
 // Spacing, quotation marks, dash variants and hiragana/katakana "へ" differ between manuscripts.
 const normalize = (value: string) => value.normalize('NFKC').replace(/[ 『』]/g, '').replace(/[‐‑‒–—―−]/g, '-').replace(/ヘ/g, 'へ')
 // Documents, people and other places that contain the name of a site.
-const LOOKALIKES = /(ブダペスト|ヴェネツィア|ベネチア)(宣言|憲章)|カルタ[ヘへ]ナ(議定書|法)|ポンペイ島|ポルト・モリ(ス|トー)|サン・ルイス・ポトシ|(フランシスコ|バウティスタ)・デ・トレド/g
+const LOOKALIKES = /[ァ-ヶー・へ]+(宣言|憲章|議定書|メモランダム|条約)|ポンペイ島|ポルト・モリ(ス|トー)|サン・ルイス・ポトシ|ペルガモン博物館|(石炭紀|メキシコ)のガラパゴス|北欧のヴェルサイユ|ヴォルガ・ボルガル|サマルカンドで開|(フランシスコ|バウティスタ)・デ・トレド/g
 const KATAKANA = /[ァ-ヶー]/
 const KANJI = /[一-龠々]/
 

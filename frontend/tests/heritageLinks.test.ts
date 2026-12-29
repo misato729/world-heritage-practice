@@ -28,6 +28,8 @@ test('longer names win and parts of other words are ignored', () => {
   assert.deepEqual(idsIn('ローマ帝国の境界線：低地ゲルマニアのリーメス').length, 1)
   assert.deepEqual(idsIn('クレオペトラとヴェネツィア憲章、ポルトガル'), [])
   assert.deepEqual(idsIn('ブダペスト宣言、カルタヘナ議定書、ポンペイ島、ポルト・モリトー、サン・ルイス・ポトシ、フランシスコ・デ・トレド'), [])
+  assert.deepEqual(idsIn('ゴシック様式、ケベック宣言、ペルガモン博物館、石炭紀のガラパゴス、北欧のヴェルサイユ'), [])
+  assert.deepEqual(idsIn('シェーンブルン宮殿、カルナック神殿、マウルブロン、東照宮'), [786, 87, 546, 913])
 })
 
 test('links start with the question and the correct choice, without duplicates or an endless list', () => {
