@@ -57,6 +57,7 @@ onMounted(() => heading.value?.focus())
       </p>
       <p v-if="summary.answered < summary.total" class="note">全{{ summary.total }}問のうち、今回このタブで解答した{{ summary.answered }}問の結果です。</p>
 
+      <PracticeShare :summary="summary" finished />
       <template v-if="summary.categories.length > 1">
         <h3>分野別の結果</h3>
         <ul class="categories">

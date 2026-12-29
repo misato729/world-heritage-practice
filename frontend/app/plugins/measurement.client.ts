@@ -5,7 +5,7 @@ export default defineNuxtPlugin((app) => {
   app.hook('app:mounted', () => {
     let frame: HTMLIFrameElement | undefined
     watch(() => router.currentRoute.value.path, (path) => {
-      const src = measurementFrame(location.origin, path)
+      const src = measurementFrame(location.origin, path, location.search)
       if (src && frame?.srcdoc === src) return
       frame?.remove()
       frame = undefined

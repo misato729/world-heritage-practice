@@ -191,6 +191,10 @@ const submitting = ref(false)
 const loadingNext = ref(false)
 const completed = ref(false)
 const practiceSummary = ref<PracticeSummary | null>(null)
+const liveSummary = computed(() => (
+  completed.value || isIncorrectReview.value || route.query.answer_history_id
+    ? null : practiceTally.preview(practiceSequence.value)
+))
 const favoriteModalOpen = ref(false)
 const favoriteModalCloseButton = ref<HTMLButtonElement | null>(null)
 const restoredHistoryId = ref<number | null>(null)
@@ -511,6 +515,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleFavoriteModalK
         </div>
       </header>
 
+      <PracticeShare v-if="liveSummary?.answered" :summary="liveSummary" />
       <section class="question-panel">
         <div class="question-text">
           <QuestionContentBlocks :key="question.id" :blocks="questionBlocks" />

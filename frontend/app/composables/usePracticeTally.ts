@@ -16,12 +16,21 @@ export function usePracticeTally(grade: string) {
     const owner = !authResolved.value && stored ? stored.owner : user.value ? `user-${user.value.id}` : ANONYMOUS_OWNER
     return tallyForOwner(stored, owner)
   }
+  const ready = ref(false)
+  const revision = ref(0)
+  onMounted(() => { ready.value = true })
   const write = (tally: PracticeTally) => {
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(tally)) }
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(tally)); revision.value++ }
     catch { /* See read(). */ }
   }
 
   return {
+    preview: (positions: readonly PracticePosition[]) => {
+      if (!ready.value || !authResolved.value) return null
+      // Recompute after writes in this tab. Reading never ends the attempt.
+      void revision.value
+      return summarizeTally(read(), grade, positions, [])
+    },
     record: (position: PracticePosition, result: { correct: boolean, category: string }) => {
       write(recordTally(read(), grade, position, result))
     },
