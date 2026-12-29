@@ -3,9 +3,11 @@ import { test } from 'node:test'
 import pool from '../content/daily/grade2.json' with { type: 'json' }
 import { dailyQuestion } from '../frontend/server/services/daily-question.ts'
 import { authorization } from './daily-x-auth.mjs'
-import { canPublish, checkQuestion, formatPost, publish } from './daily-x.mjs'
+import { canPublish, checkQuestion, formatPost, pollMinutes, publish } from './daily-x.mjs'
 
 const date = '2026-12-29'
+const at = time => Date.parse(date + 'T' + time + '+09:00')
+const morning = () => at('08:07:00')
 const env = {
   GITHUB_EVENT_NAME: 'schedule', GITHUB_RUN_ATTEMPT: '1', DAILY_X_ENABLED: 'true',
   GITHUB_REPOSITORY: 'misato729/world-heritage-practice', GITHUB_REF: 'refs/heads/main',
@@ -14,12 +16,25 @@ const env = {
 const creds = { access_token: 'synthetic', refresh_token: 'test', token_type: 'bearer' }
 const endpoint = 'https://api.x.com/2/oauth2/token'
 const item = { ...pool.questions[0], date }
-test('all posts fit and include only the date, title and question', () => {
+test('all 30 questions use four ordered poll options without answer data or links', () => {
+  assert.equal(pool.questions.length, 30)
   for (const row of pool.questions) {
-    const text = formatPost({ ...row, date }, date)
-    assert.ok(text === ['12/29 今日の一問', row.stem, ...row.choices.map((s, i) => '①②③④'[i] + s)].join('\n'))
+    const draft = formatPost({ ...row, date }, date)
+    assert.ok(draft.text === ['12/29 今日の一問', row.stem, '', '正解・解説は世界遺産ラボで！'].join('\n'))
+    assert.ok(JSON.stringify(draft.options) === JSON.stringify(row.choices))
+    assert.ok(draft.options.length === 4 && draft.options.every(s => [...s].length <= 25))
   }
 })
+
+test('JST poll ends in the final minute, even for delayed runs and year boundaries', () => {
+  assert.equal(pollMinutes(date, morning()), 952)
+  assert.equal(pollMinutes(date, at('09:08:23')), 891)
+  assert.equal(pollMinutes(date, at('23:54:00')), 5)
+  assert.throws(() => pollMinutes(date, at('23:55:00')), /deadline/)
+  assert.throws(() => pollMinutes(date, at('23:59:00')), /deadline/)
+  assert.equal(pollMinutes('2027-01-01', Date.parse('2026-12-31T23:07:00Z')), 952)
+})
+
 test('reject stale or changed questions', () => {
   assert.throws(() => formatPost(item, '2026-12-30'))
   assert.throws(() => formatPost({ ...item, choices: [...item.choices].reverse() }, date))
@@ -40,11 +55,20 @@ test('no post on account mismatch, one post on match, no credentials sent to sit
     posted.push(JSON.parse(options.body))
     return Response.json({ data: { id: '1' } })
   }
-  await assert.rejects(publish(env, request, () => date))
+  await assert.rejects(publish(env, request, morning))
   assert.equal(posted.length, 0)
   username = 'misato729_lab'
-  await publish(env, request, () => date)
-  assert.ok(JSON.stringify(posted) === JSON.stringify([{ text: formatPost(item, date) }]))
+  const clocks = [morning(), at('08:10:15')]
+  await publish(env, request, () => clocks.shift())
+  assert.ok(JSON.stringify(posted) === JSON.stringify([{
+    text: formatPost(item, date).text, poll: { options: item.choices, duration_minutes: 949 },
+  }]))
+  const late = [at('23:54:59'), at('23:55:00')]
+  await assert.rejects(publish(env, request, () => late.shift()), /deadline/)
+  assert.equal(posted.length, 1)
+  const boundary = [morning(), at('08:07:58'), at('08:08:00')]
+  await publish(env, request, () => boundary.shift(), undefined, async ms => assert.equal(ms, 2100))
+  assert.equal(posted[1].poll.duration_minutes, 951)
 })
 
 test('only the first enabled schedule on the intended main branch may post', () => {
@@ -67,14 +91,14 @@ test('check mode only reads the public site for all 30 JST days', async () => {
   for (let n = 0; n < 30; n++) {
     const row = dailyQuestion(Date.parse('2026-12-29T08:07:00+09:00') + n * 86400000)
     let calls = 0
-    const text = await checkQuestion(async (url, options) => {
+    const { text, options } = await checkQuestion(async (url, options) => {
       calls++
       assert.equal(url, 'https://world-heritage.misato-lab.com/api/v1/daily-question')
       assert.ok(!options.headers && !options.method && options.redirect === 'error')
       return Response.json(row)
     }, row.date)
     assert.equal(calls, 1)
-    assert.ok(text.includes(row.stem) && row.choices.every(s => text.includes(s)))
+    assert.ok(text.includes(row.stem) && row.choices.every((s, i) => options[i] === s))
     seen.add(row.id)
   }
   assert.equal(seen.size, 30)
@@ -88,14 +112,15 @@ test('fail closed before sending on missing secrets, date rollover or failed loo
     if (options.method) throw new Error('unexpected write')
     return Response.json(calls === 1 ? item : { data: { username: 'misato729_lab' } })
   }
-  await assert.rejects(publish({ ...env, GITHUB_EVENT_NAME: 'workflow_dispatch' }, request, () => date), /Not scheduled/)
-  await assert.rejects(publish({ ...env, X_REFRESH_TOKEN: '' }, request, () => date), /Missing/)
-  await assert.rejects(publish(env, request, () => '2026-12-30'), /scheduled day/)
+  await assert.rejects(publish({ ...env, GITHUB_EVENT_NAME: 'workflow_dispatch' }, request, morning), /Not scheduled/)
+  await assert.rejects(publish({ ...env, X_REFRESH_TOKEN: '' }, request, morning), /Missing/)
+  await assert.rejects(publish(env, request, () => morning() + 86400000), /scheduled day/)
+  await assert.rejects(publish(env, request, () => at('23:55:00')), /deadline/)
   assert.equal(calls, 0)
-  const dates = [date, '2026-12-30']
+  const dates = [morning(), morning() + 86400000]
   await assert.rejects(publish(env, request, () => dates.shift()), /Wrong user or date/)
   assert.equal(calls, 3)
-  await assert.rejects(publish(env, async () => new Response(null, { status: 503 }), () => date), /HTTP 503/)
+  await assert.rejects(publish(env, async () => new Response(null, { status: 503 }), morning), /HTTP 503/)
 })
 
 test('an ambiguous X response never causes an automatic retry', async () => {
@@ -111,7 +136,7 @@ test('an ambiguous X response never causes an automatic retry', async () => {
       if (mode === 'timeout') throw new Error('timeout')
       if (mode === 'rate-limit') return new Response(null, { status: 429 })
       return Response.json({})
-    }, () => date))
+    }, morning))
     assert.equal(posts, 1)
   }
 })
@@ -138,7 +163,7 @@ test('refresh is persisted before use and persistence failure stops the post', a
     actions.push(url.endsWith('/me') ? 'verify' : 'post')
     return Response.json({ data: { username: 'misato729_lab', id: '1' } })
   }
-  await assert.rejects(publish(env, request, () => date, () => { throw Error('storage') }), /storage/)
-  await publish(env, request, () => date, value => { if (value === 'rotated') actions.push('saved') })
+  await assert.rejects(publish(env, request, morning, () => { throw Error('storage') }), /storage/)
+  await publish(env, request, morning, value => { if (value === 'rotated') actions.push('saved') })
   assert.deepEqual(actions, ['saved', 'verify', 'post'])
 })
