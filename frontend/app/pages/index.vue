@@ -214,6 +214,8 @@ watch(availableExamNumbers, (examNumbers, previousExamNumbers) => {
       <div><h2 id="preparation-title">問題の公開準備中</h2><p>{{ SITE.notice }}</p></div>
     </section>
 
+    <DailyQuestion />
+
     <section id="practice-launcher" class="practice-launcher" aria-labelledby="practice-launcher-title">
       <div class="launcher-heading">
         <div>
